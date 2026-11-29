@@ -9,6 +9,17 @@ const organizationId = "https://go-clean.uz/#organization";
 const jsonLdBlocks = html => [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)]
   .map(([, source]) => JSON.parse(source));
 const graphNodes = blocks => blocks.flatMap(block => block["@graph"] || [block]);
+const documentUrlFor = file => new URL(file, "https://go-clean.uz/");
+const effectiveHref = (html, file, href) => {
+  const documentUrl = documentUrlFor(file);
+  const baseHref = html.match(/<base\s+[^>]*href=["']([^"']+)["']/i)?.[1];
+  return new URL(href, baseHref ? new URL(baseHref, documentUrl) : documentUrl).href;
+};
+const visibleBreadcrumbHrefs = (html, file) => {
+  const breadcrumbHtml = html.match(/<div\s+class=["']breadcrumbs["'][^>]*>([\s\S]*?)<\/div>/i)?.[1];
+  assert.ok(breadcrumbHtml, `${file} must contain a visible breadcrumb`);
+  return [...breadcrumbHtml.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)].map(([, href]) => effectiveHref(html, file, href));
+};
 const forbiddenStructuredKeys = new Set(["legalName", "openingHours", "openingHoursSpecification", "address", "sameAs", "aggregateRating", "review"]);
 function assertNoUnverifiedStructuredFacts(value, page) {
   if (!value || typeof value !== "object") return;
@@ -250,6 +261,30 @@ const expectedTitles = {
   "odor-removal": "Yoqimsiz hidlarni yo‘qotish Toshkentda — Goclean.uz",
   "mold-removal": "Mog‘orni yo‘qotish Toshkentda — Goclean.uz"
 };
+
+const russianCatalogServicePages = [
+  "ru/general-cleaning.html",
+  "ru/after-renovation-cleaning.html",
+  "ru/furniture-cleaning.html",
+  "ru/carpet-cleaning.html",
+  "ru/window-cleaning.html",
+  "ru/curtain-cleaning.html",
+  "ru/blanket-cleaning.html",
+  "ru/paving-cleaning.html",
+  "ru/marble-cleaning.html",
+  "ru/facade-cleaning.html"
+];
+const russianCatalogUrl = "https://go-clean.uz/ru/services.html";
+for (const file of russianCatalogServicePages) {
+  const html = await read(file);
+  const breadcrumbs = graphNodes(jsonLdBlocks(html)).filter(node => node["@type"] === "BreadcrumbList");
+  assert.equal(breadcrumbs.length, 1, `${file} must contain exactly one BreadcrumbList entity`);
+  assert.equal(breadcrumbs[0].itemListElement?.[1]?.item, russianCatalogUrl, `${file} structured breadcrumb must use the Russian catalog`);
+  const visibleHrefs = visibleBreadcrumbHrefs(html, file);
+  assert.ok(visibleHrefs.length >= 2, `${file} visible breadcrumb must contain the catalog link`);
+  assert.equal(visibleHrefs[1], russianCatalogUrl, `${file} visible breadcrumb must resolve to the Russian catalog`);
+  assert.equal(breadcrumbs[0].itemListElement[1].item, visibleHrefs[1], `${file} structured and visible catalog breadcrumbs must match`);
+}
 
 for (const page of ["index.html", "about.html"]) {
   const html = await read(page);

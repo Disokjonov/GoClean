@@ -228,7 +228,7 @@ function russianGeneralStructuredData() {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Генеральная уборка", item: url }
         ]
       },
@@ -266,7 +266,7 @@ function russianAfterRenovationStructuredData(service, metadata) {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Уборка после ремонта", item: url }
         ]
       },
@@ -304,7 +304,7 @@ function russianFurnitureStructuredData(service) {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Химчистка мебели", item: url }
         ]
       },
@@ -342,7 +342,7 @@ function russianCarpetStructuredData() {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Чистка ковров", item: url }
         ]
       },
@@ -380,7 +380,7 @@ function russianWindowStructuredData() {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Мойка окон", item: url }
         ]
       }
@@ -409,7 +409,7 @@ function russianCurtainStructuredData() {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Стирка штор", item: url }
         ]
       }
@@ -438,7 +438,7 @@ function russianBlanketStructuredData() {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Стирка пледов", item: url }
         ]
       }
@@ -467,7 +467,7 @@ function russianPavingStructuredData() {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Чистка брусчатки", item: url }
         ]
       }
@@ -496,7 +496,7 @@ function russianMarbleStructuredData() {
         "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Главная", item: "https://go-clean.uz/ru/" },
-          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/services.html" },
+          { "@type": "ListItem", position: 2, name: "Услуги", item: "https://go-clean.uz/ru/services.html" },
           { "@type": "ListItem", position: 3, name: "Чистка и полировка мрамора", item: url }
         ]
       }
