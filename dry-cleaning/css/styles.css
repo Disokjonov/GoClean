@@ -1,12 +1,13 @@
 /* Hallmark · shape: cinematic service narrative · genre: editorial · theme: kept
- * paper: oklch(95.4% 0.022 82) · accent: oklch(70.4% 0.128 216) · display: Georgia · body: Manrope · hero: Poster · nav: floating capsule · footer: open field · signature: GoClean over a garment-care scene
+ * paper: oklch(95.4% 0.022 82) · accent: oklch(70.4% 0.128 216) · display: Cormorant Garamond · body: Golos Text · hero: Poster · nav: floating capsule · footer: open field · signature: GoClean over a garment-care scene
  * axes: light/roman-serif/chromatic-cyan · posture: committed · v2.0.0 · brand: GoClean */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, used a stable wordmark and limited the rotation to service scenes */
+/* Hallmark · pre-emit critique: Cyrillic headings use a readable medium weight and longer mobile titles use the smaller display scale */
 /* Hallmark · waive 79 · service photograph fills the hero frame · the GoClean cleaning scene visually carries the fold below the title */
 /* Hallmark · waive 44c · Poster composition with a framed service photograph · the GoClean cleaning scene supplies visual weight to the bottom of the frame */
 /* Hallmark · dismissed 58 · the static word count includes the closed GoClean price tables, which open one category at a time */
+/* Hallmark · dismissed 25 · the short section intros and footer location serve as ledes and labels at these measures */
 /* Hallmark · answered F4 · The secondary price link has a translucent tint and a light outline so the photograph remains visible through it */
-@import url("./tokens.css");
+@import url("./tokens.css?v=cyrillic-type");
 @import url("./base.css");
 
 /* Keep photo overlays in the same stylesheet as their rules. */
@@ -63,6 +64,8 @@ body { min-height: 100%; }
   font-family: var(--font-display);
   font-size: var(--text-lg);
 }
+
+.wordmark.brand-lockup small { font-size: var(--text-xs); }
 
 .site-nav { display: flex; align-items: center; gap: var(--space-xl); }
 .site-nav a { color: var(--color-ink-2); font-size: var(--text-sm); }
@@ -136,7 +139,7 @@ body { min-height: 100%; }
 .hero h1 {
   max-width: 11ch;
   font-size: clamp(4rem, 8vw, 8rem);
-  font-weight: 200;
+  font-weight: var(--display-weight);
   line-height: 0.94;
 }
 
@@ -191,7 +194,7 @@ body { min-height: 100%; }
 }
 
 .interface-copy { max-width: 46rem; }
-.interface-copy h2 { font-size: clamp(3rem, 5.5vw, 6rem); font-weight: 200; }
+.interface-copy h2 { font-size: clamp(3rem, 5.5vw, 6rem); font-weight: var(--display-weight); }
 .interface-lead { margin-top: var(--space-xl); font-size: var(--text-xl); }
 .interface-copy > p:not(.interface-lead) { margin-top: var(--space-md); color: var(--color-ink-2); }
 
@@ -265,7 +268,7 @@ body { min-height: 100%; }
 
 .voice-section { padding-block: var(--section-gap-l); }
 .voice-heading { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: var(--gap-columns); }
-.voice-heading h2 { max-width: 14ch; font-size: clamp(3.5rem, 6vw, 6.5rem); font-weight: 200; }
+.voice-heading h2 { max-width: 14ch; font-size: clamp(3.5rem, 6vw, 6.5rem); font-weight: var(--display-weight); }
 .voice-heading p { max-width: 34ch; padding-bottom: var(--space-sm); color: var(--color-ink-2); }
 .voice-pair { margin-top: var(--space-3xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
 .voice-card { position: relative; aspect-ratio: 16 / 10; min-height: 440px; margin: 0; border-radius: var(--radius-card); background: var(--color-deep); color: var(--color-on-image); }
@@ -293,14 +296,14 @@ body { min-height: 100%; }
   margin-bottom: var(--space-2xs);
   font-family: var(--font-display);
   font-size: clamp(1.65rem, 4.8vw, var(--text-3xl));
-  font-weight: 200;
+  font-weight: var(--display-weight);
   line-height: 1.15;
 }
 
 .wear-section { padding-block: var(--section-gap); align-items: center; }
 .wear-photo { grid-column: 1 / 7; aspect-ratio: 16 / 10; min-height: 440px; margin: 0; border-radius: var(--radius-card); }
-.wear-copy { grid-column: 8 / -1; }
-.wear-copy h2 { font-size: clamp(3.5rem, 6vw, 6rem); font-weight: 200; }
+.wear-copy { grid-column: 8 / -1; container-type: inline-size; }
+.wear-copy h2 { font-size: clamp(1.75rem, 12cqi, 4.5rem); font-weight: var(--display-weight); }
 .feature-list { margin: var(--space-2xl) 0 0; }
 .feature-list > div { padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 .feature-list dt { font-weight: 600; }
@@ -308,12 +311,12 @@ body { min-height: 100%; }
 
 .specs { padding-block: var(--section-gap-l); border-top: var(--rule-hair) solid var(--color-rule); }
 .specs-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-xl); }
-.specs-heading h2 { font-size: clamp(4rem, 8vw, 8rem); font-weight: 200; }
+.specs-heading h2 { font-size: clamp(4rem, 8vw, 8rem); font-weight: var(--display-weight); }
 .specs-heading p { max-width: 34ch; padding-bottom: var(--space-md); color: var(--color-ink-2); }
 .specs-layout { margin-top: var(--space-3xl); }
 .specs-media { grid-column: 1 / 8; aspect-ratio: 16 / 10; min-height: 500px; margin: 0; border-radius: var(--radius-card); background: var(--color-paper-2); }
 .specs-copy { max-width: 48rem; margin-inline: auto; }
-.specs-copy h3 { font-size: var(--text-3xl); font-weight: 200; }
+.specs-copy h3 { font-size: var(--text-3xl); font-weight: var(--display-weight); }
 .chapter-photo {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -328,17 +331,17 @@ body { min-height: 100%; }
 
 .system { padding-block: var(--section-gap-l); }
 .system-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: var(--gap-columns); }
-.system-head h2 { max-width: 11ch; font-size: clamp(4rem, 7vw, 7rem); font-weight: 200; }
+.system-head h2 { max-width: 11ch; font-size: clamp(4rem, 7vw, 7rem); font-weight: var(--display-weight); }
 .system-head p { max-width: 36ch; padding-bottom: var(--space-md); color: var(--color-ink-2); }
 .system-flow { margin: var(--space-3xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; border-block: var(--rule-hair) solid var(--color-rule); }
 .system-flow li { min-height: 260px; padding: var(--space-lg); border-inline-start: var(--rule-hair) solid var(--color-rule); }
 .system-flow li:first-child { border-inline-start: 0; }
 .step-number { display: block; color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.system-flow h3 { margin-top: var(--space-3xl); font-size: var(--text-3xl); font-weight: 200; }
+.system-flow h3 { margin-top: var(--space-3xl); font-size: var(--text-3xl); font-weight: var(--display-weight); }
 .system-flow p { margin-top: var(--space-xs); color: var(--color-ink-2); }
 
 .questions { padding-block: var(--section-gap); border-top: var(--rule-hair) solid var(--color-rule); }
-.questions h2 { max-width: 12ch; font-size: clamp(3.5rem, 6vw, 6.5rem); font-weight: 200; }
+.questions h2 { max-width: 12ch; font-size: clamp(3.5rem, 6vw, 6.5rem); font-weight: var(--display-weight); }
 .question-list { margin-top: var(--space-3xl); }
 .question-list details { border-top: var(--rule-hair) solid var(--color-rule); }
 .question-list details:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
@@ -361,7 +364,7 @@ body { min-height: 100%; }
 
 .closing { background: var(--color-accent); color: var(--color-accent-ink); }
 .closing-inner { min-height: 520px; padding-block: var(--section-gap); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--space-2xl); }
-.closing h2 { max-width: 10ch; font-size: clamp(4rem, 8vw, 8rem); font-weight: 200; }
+.closing h2 { max-width: 10ch; font-size: clamp(4rem, 8vw, 8rem); font-weight: var(--display-weight); }
 .closing-action {
   min-height: 52px;
   display: inline-flex;
@@ -439,6 +442,8 @@ body { min-height: 100%; }
   .wear-photo,
   .wear-copy { grid-column: 1; }
   .wear-copy { margin-top: var(--space-2xl); }
+  .interface-copy h2,
+  .wear-copy h2,
   .voice-heading h2,
   .questions h2 { font-size: var(--text-display-s); }
   .voice-heading,
@@ -632,7 +637,7 @@ body { min-height: 100%; }
 
 .pricing-head h2 {
   font-size: clamp(3.25rem, 6vw, 6.8rem);
-  font-weight: 200;
+  font-weight: var(--display-weight);
 }
 
 .pricing-head p {
