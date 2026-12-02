@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: goclean-dry-cleaning
+    runtime: static
+    branch: codex/goclean-dry-cleaning
+    buildCommand: "true"
+    staticPublishPath: ./dry-cleaning
