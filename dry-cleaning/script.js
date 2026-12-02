@@ -11,40 +11,51 @@ function selectFrame(frames, position, exposeActive = false) {
 
 function setupHero(hero) {
   const frames = [...hero.querySelectorAll("[data-hero-frame]")];
-  if (frames.length < 2 || reducedMotion.matches) return;
+  if (frames.length < 2) return;
 
-  const sceneDuration = 4300 / frames.length;
+  const mobile = window.matchMedia("(max-width: 40rem), (hover: none) and (pointer: coarse)");
+  const desktopSceneDuration = 4300 / frames.length;
+  const mobileSceneDuration = 2500;
+  const minimumVisibility = 0.45;
   let active = 0;
+  let inView = false;
+  let completedPass = false;
   let timer;
 
-  function queueFrame() {
+  function syncPlayback() {
+    window.clearTimeout(timer);
+    if (!inView || document.hidden || reducedMotion.matches) return;
+    if (!mobile.matches && completedPass && active === 0) return;
+
+    const nextIndex = (active + 1) % frames.length;
+    const next = frames[nextIndex];
+    next.loading = "eager";
     timer = window.setTimeout(() => {
-      active = (active + 1) % frames.length;
-      const next = frames[active];
-      if (next.complete && next.naturalWidth > 0) selectFrame(frames, active);
-      if (active !== 0) queueFrame();
-    }, sceneDuration);
+      // Give a slow image another interval before moving past it.
+      if (next.complete) {
+        active = nextIndex;
+        if (next.naturalWidth > 0) selectFrame(frames, active);
+        if (active === 0) completedPass = true;
+      }
+      syncPlayback();
+    }, mobile.matches ? mobileSceneDuration : desktopSceneDuration);
   }
 
   const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < 0.45 || document.hidden) return;
-    observer.disconnect();
-    queueFrame();
-  }, { threshold: 0.45 });
+    inView = entry.intersectionRatio >= minimumVisibility;
+    syncPlayback();
+  }, { threshold: minimumVisibility });
   observer.observe(hero);
 
-  function stop() {
-    observer.disconnect();
-    window.clearTimeout(timer);
-    selectFrame(frames, 0);
-  }
-
   reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) stop();
+    if (reducedMotion.matches) {
+      active = 0;
+      selectFrame(frames, active);
+    }
+    syncPlayback();
   });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-  });
+  mobile.addEventListener("change", syncPlayback);
+  document.addEventListener("visibilitychange", syncPlayback);
 }
 
 function setupGallery(gallery) {
