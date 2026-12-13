@@ -1,7 +1,6 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import vm from "node:vm";
-import { writeLaundryPages } from "./build-laundry.mjs";
 import { serviceContent } from "./service-content.mjs";
 
 const root = process.cwd();
@@ -31,10 +30,11 @@ for (const entry of entries) {
 await cp(resolve(root, "public"), resolve(output, "client", "public"), { recursive: true });
 
 const laundry = resolve(output, "client", "laundry");
+await cp(resolve(root, "laundry"), laundry, { recursive: true });
+const laundryHtml = await readFile(resolve(laundry, "index.html"), "utf8");
 await mkdir(resolve(laundry, "ru"), { recursive: true });
-await cp(resolve(root, "laundry", "assets"), resolve(laundry, "assets"), { recursive: true });
-await cp(resolve(root, "laundry", "laundry.css"), resolve(laundry, "laundry.css"));
-await writeLaundryPages(laundry);
+// The Russian URL remains available and shares the root Laundry canonical.
+await writeFile(resolve(laundry, "ru", "index.html"), laundryHtml.replace(/(href|src)="\.\//g, '$1="../'));
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   "&": "&amp;",
