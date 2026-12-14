@@ -31,10 +31,9 @@ await cp(resolve(root, "public"), resolve(output, "client", "public"), { recursi
 
 const laundry = resolve(output, "client", "laundry");
 await cp(resolve(root, "laundry"), laundry, { recursive: true });
-const laundryHtml = await readFile(resolve(laundry, "index.html"), "utf8");
 await mkdir(resolve(laundry, "ru"), { recursive: true });
 // The Russian URL remains available and shares the root Laundry canonical.
-await writeFile(resolve(laundry, "ru", "index.html"), laundryHtml.replace(/(href|src)="\.\//g, '$1="../'));
+await cp(resolve(laundry, "index.html"), resolve(laundry, "ru", "index.html"));
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   "&": "&amp;",
