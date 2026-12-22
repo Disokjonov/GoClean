@@ -133,9 +133,11 @@ for (const authPath of ["/auth", "/auth.html"]) {
   if (!renderBlueprint.includes(`source: ${authPath}`)) throw new Error(`Render redirect is missing ${authPath}`);
 }
 for (const [source, destination] of [
-  ["/index.html", "/"], ["/blog/", "/blog.html"], ["/about-us/", "/about.html"],
-  ["/services", "/services.html"], ["/general-cleaning", "/general-cleaning.html"],
-  ["/privacy", "/privacy.html"], ["/terms", "/terms.html"]
+  ["/index.html", "/"], ["/blog/", "/uz/blog"], ["/about-us/", "/uz/about"],
+  ["/services", "/uz/services"], ["/general-cleaning", "/uz/general-cleaning"],
+  ["/privacy", "/uz/privacy"], ["/terms", "/uz/terms"],
+  ["/our-services/", "/uz/services"], ["/general-cleaning.html", "/uz/general-cleaning"],
+  ["/ru/general-cleaning.html", "/ru/general-cleaning"], ["/ru/office-cleaning.html", "/ru/office-cleaning"]
 ]) {
   const route = `source: ${source}\n        destination: ${destination}`;
   if (!renderBlueprint.includes(route)) throw new Error(`Render redirect is missing ${source} -> ${destination}`);

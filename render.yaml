@@ -12,70 +12,70 @@ services:
         destination: /
       - type: redirect
         source: /blog/
-        destination: /blog.html
+        destination: /uz/blog
       - type: redirect
         source: /blog
-        destination: /blog.html
+        destination: /uz/blog
       - type: redirect
         source: /about-us/
-        destination: /about.html
+        destination: /uz/about
       - type: redirect
         source: /about
-        destination: /about.html
+        destination: /uz/about
       - type: redirect
         source: /services
-        destination: /services.html
+        destination: /uz/services
       - type: redirect
         source: /business
-        destination: /business.html
+        destination: /uz/business
       - type: redirect
         source: /office-cleaning
-        destination: /office-cleaning.html
+        destination: /uz/office-cleaning
       - type: redirect
         source: /contact
-        destination: /contact.html
+        destination: /uz/contact
       - type: redirect
         source: /general-cleaning
-        destination: /general-cleaning.html
+        destination: /uz/general-cleaning
       - type: redirect
         source: /furniture-cleaning
-        destination: /furniture-cleaning.html
+        destination: /uz/furniture-cleaning
       - type: redirect
         source: /after-renovation-cleaning
-        destination: /after-renovation-cleaning.html
+        destination: /uz/after-renovation-cleaning
       - type: redirect
         source: /window-cleaning
-        destination: /window-cleaning.html
+        destination: /uz/window-cleaning
       - type: redirect
         source: /carpet-cleaning
-        destination: /carpet-cleaning.html
+        destination: /uz/carpet-cleaning
       - type: redirect
         source: /disinfection
-        destination: /disinfection.html
+        destination: /uz/disinfection
       - type: redirect
         source: /marble-cleaning
-        destination: /marble-cleaning.html
+        destination: /uz/marble-cleaning
       - type: redirect
         source: /paving-cleaning
-        destination: /paving-cleaning.html
+        destination: /uz/paving-cleaning
       - type: redirect
         source: /curtain-cleaning
-        destination: /curtain-cleaning.html
+        destination: /uz/curtain-cleaning
       - type: redirect
         source: /facade-cleaning
-        destination: /facade-cleaning.html
+        destination: /uz/facade-cleaning
       - type: redirect
         source: /blanket-cleaning
-        destination: /blanket-cleaning.html
+        destination: /uz/blanket-cleaning
       - type: redirect
         source: /emergency-cleaning
-        destination: /emergency-cleaning.html
+        destination: /uz/emergency-cleaning
       - type: redirect
         source: /odor-removal
-        destination: /odor-removal.html
+        destination: /uz/odor-removal
       - type: redirect
         source: /mold-removal
-        destination: /mold-removal.html
+        destination: /uz/mold-removal
       - type: redirect
         source: /auth
         destination: /
@@ -90,13 +90,163 @@ services:
         destination: /
       - type: redirect
         source: /our-services/
-        destination: /services.html
+        destination: /uz/services
       - type: redirect
         source: /privacy
-        destination: /privacy.html
+        destination: /uz/privacy
       - type: redirect
         source: /terms
-        destination: /terms.html
+        destination: /uz/terms
+      - type: redirect
+        source: /about.html
+        destination: /uz/about
+      - type: redirect
+        source: /after-renovation-cleaning.html
+        destination: /uz/after-renovation-cleaning
+      - type: redirect
+        source: /blanket-cleaning.html
+        destination: /uz/blanket-cleaning
+      - type: redirect
+        source: /blog.html
+        destination: /uz/blog
+      - type: redirect
+        source: /business.html
+        destination: /uz/business
+      - type: redirect
+        source: /carpet-cleaning.html
+        destination: /uz/carpet-cleaning
+      - type: redirect
+        source: /cleaning-preparation-guide
+        destination: /uz/cleaning-preparation-guide
+      - type: redirect
+        source: /cleaning-preparation-guide.html
+        destination: /uz/cleaning-preparation-guide
+      - type: redirect
+        source: /contact.html
+        destination: /uz/contact
+      - type: redirect
+        source: /curtain-cleaning.html
+        destination: /uz/curtain-cleaning
+      - type: redirect
+        source: /disinfection.html
+        destination: /uz/disinfection
+      - type: redirect
+        source: /emergency-cleaning.html
+        destination: /uz/emergency-cleaning
+      - type: redirect
+        source: /facade-cleaning.html
+        destination: /uz/facade-cleaning
+      - type: redirect
+        source: /furniture-cleaning.html
+        destination: /uz/furniture-cleaning
+      - type: redirect
+        source: /general-cleaning.html
+        destination: /uz/general-cleaning
+      - type: redirect
+        source: /marble-cleaning.html
+        destination: /uz/marble-cleaning
+      - type: redirect
+        source: /mold-removal.html
+        destination: /uz/mold-removal
+      - type: redirect
+        source: /odor-removal.html
+        destination: /uz/odor-removal
+      - type: redirect
+        source: /office-cleaning.html
+        destination: /uz/office-cleaning
+      - type: redirect
+        source: /paving-cleaning.html
+        destination: /uz/paving-cleaning
+      - type: redirect
+        source: /post-renovation-cleaning-checklist
+        destination: /uz/post-renovation-cleaning-checklist
+      - type: redirect
+        source: /post-renovation-cleaning-checklist.html
+        destination: /uz/post-renovation-cleaning-checklist
+      - type: redirect
+        source: /privacy.html
+        destination: /uz/privacy
+      - type: redirect
+        source: /ru/about.html
+        destination: /ru/about
+      - type: redirect
+        source: /ru/after-renovation-cleaning.html
+        destination: /ru/after-renovation-cleaning
+      - type: redirect
+        source: /ru/blanket-cleaning.html
+        destination: /ru/blanket-cleaning
+      - type: redirect
+        source: /ru/blog.html
+        destination: /ru/blog
+      - type: redirect
+        source: /ru/business.html
+        destination: /ru/business
+      - type: redirect
+        source: /ru/carpet-cleaning.html
+        destination: /ru/carpet-cleaning
+      - type: redirect
+        source: /ru/cleaning-preparation-guide.html
+        destination: /ru/cleaning-preparation-guide
+      - type: redirect
+        source: /ru/contact.html
+        destination: /ru/contact
+      - type: redirect
+        source: /ru/curtain-cleaning.html
+        destination: /ru/curtain-cleaning
+      - type: redirect
+        source: /ru/disinfection.html
+        destination: /ru/disinfection
+      - type: redirect
+        source: /ru/emergency-cleaning.html
+        destination: /ru/emergency-cleaning
+      - type: redirect
+        source: /ru/facade-cleaning.html
+        destination: /ru/facade-cleaning
+      - type: redirect
+        source: /ru/furniture-cleaning.html
+        destination: /ru/furniture-cleaning
+      - type: redirect
+        source: /ru/general-cleaning.html
+        destination: /ru/general-cleaning
+      - type: redirect
+        source: /ru/marble-cleaning.html
+        destination: /ru/marble-cleaning
+      - type: redirect
+        source: /ru/mold-removal.html
+        destination: /ru/mold-removal
+      - type: redirect
+        source: /ru/odor-removal.html
+        destination: /ru/odor-removal
+      - type: redirect
+        source: /ru/office-cleaning.html
+        destination: /ru/office-cleaning
+      - type: redirect
+        source: /ru/paving-cleaning.html
+        destination: /ru/paving-cleaning
+      - type: redirect
+        source: /ru/post-renovation-cleaning-checklist.html
+        destination: /ru/post-renovation-cleaning-checklist
+      - type: redirect
+        source: /ru/privacy.html
+        destination: /ru/privacy
+      - type: redirect
+        source: /ru/services.html
+        destination: /ru/services
+      - type: redirect
+        source: /ru/terms.html
+        destination: /ru/terms
+      - type: redirect
+        source: /ru/window-cleaning.html
+        destination: /ru/window-cleaning
+      - type: redirect
+        source: /services.html
+        destination: /uz/services
+      - type: redirect
+        source: /terms.html
+        destination: /uz/terms
+      - type: redirect
+        source: /window-cleaning.html
+        destination: /uz/window-cleaning
     headers:
       - path: /*
         name: X-Content-Type-Options
