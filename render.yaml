@@ -4,8 +4,8 @@ services:
     runtime: static
     branch: main
     autoDeploy: true
-    buildCommand: npm run build
-    staticPublishPath: ./dist/client
+    buildCommand: npm run build && npm run check && node scripts/package-short-urls.mjs
+    staticPublishPath: ./dist/render-public
     routes:
       - type: redirect
         source: /index.html
