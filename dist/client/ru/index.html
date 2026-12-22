@@ -1,205 +1,88 @@
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><base href="../" />
-    <meta name="description" content="Клининг в Ташкенте для квартир, домов, офисов и коммерческих объектов. Оставьте имя и телефон — оператор уточнит детали и стоимость." />
-    <meta name="google-site-verification" content="nRUkAbXkrQVAs2ih-BTCHyUUJQ1RfvjX8XN4mkdet0k" />
-    <link rel="canonical" href="https://go-clean.uz/ru/" />
-    <link rel="alternate" hreflang="uz" href="https://go-clean.uz/" />
-    <link rel="alternate" hreflang="ru" href="https://go-clean.uz/ru/" />
-    <link rel="alternate" hreflang="x-default" href="https://go-clean.uz/" />
-    <meta name="theme-color" content="#0b6b62" />
-    <title>Клининг в Ташкенте для дома и бизнеса — GoClean</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://go-clean.uz/#organization","name":"GoClean","url":"https://go-clean.uz/","telephone":"+998 97 707 15 15","email":"hello@goclean.uz","areaServed":{"@type":"City","name":"Toshkent"}},{"@type":"WebPage","@id":"https://go-clean.uz/ru/#webpage","url":"https://go-clean.uz/ru/","name":"Клининг в Ташкенте для дома и бизнеса — GoClean","inLanguage":"ru","about":{"@id":"https://go-clean.uz/#organization"}}]}</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=19" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
-  <body data-page-language="ru" data-language-switch="../">
-    <div class="announcement">
-      <span>По Ташкенту ежедневно</span>
-      <a href="tel:+998977071515">+998 97 707 15 15</a>
-    </div>
-
-    <header class="site-header">
-      <div class="nav-wrap container">
-        <a class="brand" href="/ru/#top" aria-label="Главная GoClean"><img class="brand-logo" src="public/assets/goclean-logo.webp" alt="GoClean" width="200" height="86" /></a>
-
-        <nav id="mainNav" class="main-nav" aria-label="Основная навигация">
-          <a href="ru/services.html" data-i18n="navHome">Для дома</a>
-          <a href="ru/office-cleaning.html" data-i18n="navBusiness">Уборка офисов</a>
-          <a href="/ru/#how" data-i18n="navHow">Как это работает</a>
-          <a href="blog.html" data-i18n="navBlog">Рекомендации</a>
-          <a href="ru/contact.html" data-i18n="navAbout">Контакты</a>
-        </nav>
-
-        <div class="nav-actions">
-          <a class="lang" id="langToggle" href="/" hreflang="uz" lang="uz" aria-label="O‘zbekcha versiya">UZ</a>
-          <button class="outline-button desktop-cta discount-cta" type="button" data-i18n="calculate">Получить специальную скидку</button>
-          <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menyuni ochish">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main id="top">
-      <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <button class="hero-offer discount-cta" type="button"><strong>★</strong><span data-i18n="firstOfferBadge">Специальная скидка на первый заказ</span><i>→</i></button>
-            <h1 data-i18n="heroTitle">Клининг в Ташкенте для дома и бизнеса</h1>
-            <p data-i18n="heroText">Уборка квартир, домов, офисов и коммерческих объектов. Оставьте номер — оператор уточнит детали услуги и стоимость.</p>
-            <div class="hero-points"><span><b>✓</b> Уборка для дома и бизнеса</span><span><b>✓</b> Детали согласуются с оператором</span></div>
-            <div class="hero-proof"><div class="avatar-stack" aria-hidden="true"><i>G</i><i>C</i></div><div><strong>GoClean</strong><small>Клининг в Ташкенте</small></div></div>
-          </div>
-
-          <div class="hero-visual" aria-hidden="true">
-            <picture>
-              <source srcset="public/assets/goclean-hero.avif" type="image/avif" />
-              <source srcset="public/assets/goclean-hero.webp" type="image/webp" />
-              <img src="public/assets/goclean-hero.png" alt="" fetchpriority="high" />
-            </picture>
-            <div class="floating-card verified"><span>⌖</span><div><b>Ташкент</b><small>Зона обслуживания</small></div></div>
-            <div class="floating-card guarantee"><span>☎</span><div><b>Имя и телефон</b><small>Достаточно для заявки</small></div></div>
-          </div>
-
-          <form class="calculator-card" id="calculator">
-            <div class="card-head">
-              <div><span data-i18n="calcLabel">Калькулятор стоимости</span></div>
-              <span class="live-dot"><i></i> <span data-i18n="online">Онлайн</span></span>
-            </div>
-
-            <div class="property-tabs" role="group" aria-label="Тип объекта">
-              <button class="active" type="button" data-property="apartment"><img class="property-icon-3d" src="public/assets/ui-3d/apartment.png" alt="" aria-hidden="true"> <span data-i18n="apartment">Квартира</span></button>
-              <button type="button" data-property="house"><img class="property-icon-3d" src="public/assets/ui-3d/house.png" alt="" aria-hidden="true"> <span data-i18n="house">Дом</span></button>
-              <button type="button" data-property="office" data-russian-office-link="ru/office-cleaning.html"><img class="property-icon-3d" src="public/assets/icons-3d/office-cleaning.webp" alt="" aria-hidden="true"> <span data-i18n="office">Офис</span></button>
-            </div>
-
-            <div class="counter-row">
-              <div><b data-i18n="rooms">Количество комнат</b><small data-i18n="livingRooms">Жилые комнаты</small></div>
-              <div class="counter"><button type="button" data-action="room-minus">−</button><output id="roomsValue">2</output><button type="button" data-action="room-plus">+</button></div>
-            </div>
-            <label class="field-label" data-i18n="cleaningType">Тип уборки</label>
-            <div class="cleaning-types">
-              <button class="active" type="button" data-type="standard"><span data-i18n="standard">Поддерживающая уборка</span></button>
-              <button type="button" data-type="general"><span data-i18n="general">Генеральная уборка</span></button>
-              <button type="button" data-type="repair"><span data-i18n="repair">После ремонта</span></button>
-            </div>
-
-            <div class="calculator-total"><span data-i18n="estimate">Примерная стоимость</span><strong id="totalPrice">219 000 сум</strong></div>
-            <button class="primary-button full calc-order" id="orderButton" type="button"><span id="orderLabel">Оставьте номер для точного расчёта</span><span>→</span></button>
-            <a class="callback-button full" id="calculatorCallback" href="tel:+998977071515" data-i18n="callNow">☎ Позвонить сейчас</a>
-            <p class="microcopy"><b data-i18n="firstOrderMicrocopy">Специальная скидка на первый заказ</b> · <span data-i18n="noPrepay">Без предоплаты</span></p>
-          </form>
-        </div>
-      </section>
-
-      <section class="trust-strip"><div class="container trust-items"><div><strong>GoClean</strong><span>бренд</span></div><div><strong>Ташкент</strong><span>зона обслуживания</span></div><div><strong>+998 97 707 15 15</strong><span>телефон</span></div><div><strong>hello@goclean.uz</strong><span>электронная почта</span></div></div></section><section class="section service-seo-content"><div class="container"><div class="service-content-card"><h2>Услуги клининга в Ташкенте</h2><p class="service-content-intro">GoClean оказывает услуги уборки для квартир, домов, офисов и коммерческих объектов в Ташкенте. Оставьте имя и телефон — оператор уточнит задачу, состав работ, адрес, удобное время и стоимость.</p><nav class="service-related" aria-label="Популярные услуги"><b>Популярные услуги:</b><a href="ru/general-cleaning.html">Генеральная уборка</a><a href="ru/furniture-cleaning.html">Химчистка мебели</a><a href="ru/carpet-cleaning.html">Чистка ковров</a><a href="ru/window-cleaning.html">Мойка окон</a><a href="ru/curtain-cleaning.html">Стирка штор</a><a href="ru/blanket-cleaning.html">Стирка пледов</a><a href="ru/paving-cleaning.html">Чистка брусчатки</a><a href="ru/marble-cleaning.html">Чистка мрамора</a><a href="ru/after-renovation-cleaning.html">Уборка после ремонта</a><a href="ru/office-cleaning.html">Уборка офисов</a></nav></div></div></section>
-
-      <section class="section services" id="home-services">
-        <div class="container">
-          <div class="section-heading split">
-            <div><span class="kicker" data-i18n="servicesKicker">Услуги для дома</span><h2 data-i18n="servicesTitle">Какая уборка вам нужна?</h2></div>
-            <p data-i18n="servicesText">Выберите подходящую услугу и уточните детали с оператором.</p>
-          </div>
-          <div class="service-grid">
-            <article class="service-card mint">
-              <div class="service-icon"><img src="public/assets/icons-3d/general-cleaning.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><span class="tag" data-i18n="popular">Популярно</span>
-              <h3 data-i18n="standardClean">Генеральная уборка</h3><p data-i18n="standardDesc">Глубокая и детальная уборка всего дома.</p>
-              <ul><li data-i18n="dust">Удаление пыли с поверхностей</li><li data-i18n="floors">Пылесос и влажная уборка пола</li><li data-i18n="bathClean">Уборка санузла</li></ul>
-              <div class="card-footer"><strong><small data-i18n="from">от</small> 500 000 сум</strong><a href="ru/general-cleaning.html" data-i18n="select">Выбрать →</a></div>
-            </article>
-            <article class="service-card peach">
-              <div class="service-icon"><img src="public/assets/icons-3d/furniture-cleaning.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
-              <h3 data-i18n="generalClean">Химчистка мебели</h3><p data-i18n="generalDesc">Глубокая чистка диванов, кресел и мягкой мебели.</p>
-              <ul><li>Определение типа ткани</li><li>Обработка пятен</li><li>Глубокая экстракционная чистка</li><li>Рекомендации по сушке</li></ul>
-              <div class="card-footer"><strong><small data-i18n="from">от</small> 100 000 сум</strong><a href="ru/furniture-cleaning.html" data-i18n="select">Выбрать →</a></div>
-            </article>
-            <article class="service-card blue">
-              <div class="service-icon"><img src="public/assets/icons-3d/after-renovation.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
-              <h3 data-i18n="afterRepair">После ремонта</h3><p data-i18n="repairDesc">Уборка строительной пыли и обработка сложных следов.</p>
-              <ul><li data-i18n="constructionDust">Удаление строительной пыли</li><li data-i18n="paintMarks">Следы краски и клея</li><li data-i18n="equipment">Состав работ уточняется с оператором</li></ul>
-              <div class="card-footer"><strong data-i18n="quoteBased">По расчёту</strong><a href="ru/after-renovation-cleaning.html" data-i18n="select">Выбрать →</a></div>
-            </article>
-          </div>
-          <div class="extra-services">
-            <span data-i18n="also">Также:</span><a href="ru/window-cleaning.html">Мойка окон</a><a href="ru/marble-cleaning.html">Очистка мрамора</a><a href="ru/carpet-cleaning.html">Чистка ковров</a><a href="ru/services.html">Все услуги</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section business consultation" id="business"><div class="container business-panel"><div class="business-copy"><h2>Уточните состав работ и стоимость с оператором</h2><p>Оставьте имя и телефон. Оператор свяжется с вами и согласует услугу, адрес, удобное время и стоимость.</p><div class="business-benefits"><div><span>✓</span><b>Имя и телефон</b></div><div><span>✓</span><b>Детали по телефону</b></div></div></div><form class="business-form compact-form" id="businessForm" novalidate><h3>Оставить заявку на клининг</h3><p>Для заявки достаточно имени и номера телефона.</p><label><span data-i18n="name">Ваше имя</span><input name="name" required placeholder="Например, Азиз" /></label><label><span data-i18n="phone">Номер телефона</span><span class="phone-input"><b>+998</b><input name="phone" required type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="90 123 45 67" /></span></label><p class="form-inline-error" role="alert" hidden></p><button class="primary-button full coral" type="submit" data-i18n="consultationButton">Получить консультацию</button></form></div></section>
-
-      <section class="section process" id="how">
-        <div class="container">
-          <div class="section-heading centered"><span class="kicker" data-i18n="howKicker">Всё очень просто</span><h2 data-i18n="howTitle">3 шага к чистоте</h2></div>
-          <div class="steps">
-            <article><span>1</span><div class="step-icon"><img src="public/assets/icons-3d/process-configure.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3 data-i18n="step1">Выберите услугу</h3><p data-i18n="step1Text">Выберите нужную услугу уборки.</p></article>
-            <article><span>2</span><div class="step-icon"><img src="public/assets/icons-3d/process-consultation.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3 data-i18n="step2">Оставьте номер</h3><p data-i18n="step2Text">Достаточно имени и номера телефона.</p></article>
-            <article><span>3</span><div class="step-icon"><img src="public/assets/icons-3d/process-quote-plan.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3 data-i18n="step3">Согласуйте с оператором</h3><p data-i18n="step3Text">Уточните по телефону адрес, время, состав услуги и стоимость.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section first-order-offer" id="first-order-offer">
-        <div class="container first-order-panel">
-          <div><span class="kicker" data-i18n="firstOfferKicker">Для новых клиентов</span><h2 data-i18n="firstOfferTitle">Получите специальную скидку на первый заказ</h2><p data-i18n="firstOfferText">Зарегистрируйтесь прямо сейчас, чтобы получить специальную скидку. Мы поможем выбрать услугу и оформить заказ.</p><button class="primary-button inline discount-cta" type="button" data-i18n="firstOfferCta">Получить специальную скидку →</button></div>
-          <div class="save-card"><img class="offer-coin" src="public/assets/icons-3d/gocoin.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span data-i18n="firstOrderOnly">Для вашего первого заказа</span><strong>MAXSUS</strong><small data-i18n="discountReserved">Зарегистрируйтесь сейчас</small></div>
-        </div>
-      </section>
-
-      <section class="section trust" id="trust"><div class="container trust-grid"><div class="trust-copy"><span class="kicker">Кратко о GoClean</span><h2>Клининг для дома и бизнеса в Ташкенте</h2><p>GoClean работает в Ташкенте. Уточнить подходящую услугу можно по телефону, электронной почте или через короткую заявку на сайте.</p><a href="ru/contact.html" class="text-link">Контакты →</a></div><div class="trust-cards"><article><span>⌖</span><div><b>Зона обслуживания</b><small>Ташкент</small></div></article><article><span>☎</span><div><b>Телефон</b><small>+998 97 707 15 15</small></div></article><article><span>@</span><div><b>Электронная почта</b><small>hello@goclean.uz</small></div></article></div></div></section>
-
-      <section class="section faq" id="faq"><div class="container faq-grid"><div><span class="kicker">FAQ</span><h2>Частые вопросы о клининге</h2><p>Оператор поможет уточнить детали услуги по телефону.</p></div><div class="accordion"><details open><summary>Как узнать состав работ и стоимость?<span>+</span></summary><p>Оставьте имя и телефон. Оператор уточнит объект, задачу и согласует состав услуги и стоимость.</p></details><details><summary>Когда согласовываются адрес и время?<span>+</span></summary><p>Адрес и удобное время согласуются во время звонка оператора.</p></details><details><summary>Нужно ли знать площадь объекта?<span>+</span></summary><p>Нет. Заявку можно оставить без площади и уточнить её позже с оператором.</p></details><details><summary>Нужно ли платить на сайте?<span>+</span></summary><p>Нет. Способ и условия оплаты согласуются с оператором.</p></details></div></div></section>
-
-      <section class="final-cta">
-        <div class="container"><div><span data-i18n="ready">Готовы к чистоте?</span><h2 data-i18n="finalTitle">Зарегистрируйтесь прямо сейчас, чтобы получить специальную скидку</h2></div><button class="primary-button coral discount-cta" type="button" data-i18n="calculatePrice">Получить специальную скидку →</button></div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container footer-grid">
-        <div><a class="brand footer-brand" href="/ru/#top"><img class="brand-logo" src="public/assets/goclean-logo.webp" alt="GoClean" width="200" height="86" loading="lazy" decoding="async" /></a><p data-i18n="footerText">Профессиональная уборка для дома и бизнеса.</p></div>
-        <div><b data-i18n="servicesFooter">Услуги</b><a href="ru/services.html" data-i18n="homeCleanFooter">Все услуги</a><a href="business.html" data-i18n="officeCleanFooter">Для бизнеса</a><a href="ru/furniture-cleaning.html" data-i18n="dryCleanFooter">Химчистка</a></div>
-        <div><b data-i18n="companyFooter">Компания</b><a href="ru/contact.html" data-i18n="aboutFooter">Контакты</a><a href="/ru/#how" data-i18n="howFooter">Как это работает</a></div>
-        <div><b data-i18n="contactFooter">Связаться</b><a href="tel:+998977071515">+998 97 707 15 15</a><a href="mailto:hello@goclean.uz">hello@goclean.uz</a><span>Ташкент, Узбекистан</span></div>
-      </div>
-      <div class="container footer-bottom"><span>© 2026 Goclean.uz</span><div><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a></div></div>
-    </footer>
-
-    <div class="floating-contact-actions" aria-label="Быстрая связь">
-      <a class="floating-contact telegram" href="https://t.me/gocleanuz" aria-label="Написать в Telegram"><svg class="telegram-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.2 18.6 20c-.2 1.2-.9 1.5-1.9.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.3 14 1.6 12.5c-1-.3-1-1 .2-1.5L20.1 4c.9-.3 1.8.2 1.6 1.2Z"/></svg></a>
-      <a class="floating-contact phone" href="tel:+998977071515" aria-label="Позвонить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.7 9.1 2c.8-.2 1.6.2 1.9 1l1.2 3.8c.2.7 0 1.4-.6 1.8L9.8 10a14.5 14.5 0 0 0 4.3 4.3l1.5-1.8c.4-.5 1.1-.8 1.8-.6l3.8 1.2c.8.3 1.2 1.1 1 1.9l-.7 2.5c-.3 1.1-1.3 1.8-2.4 1.8C10.6 19.3 3.7 12.4 3.7 4c0-1.1.8-2.1 1.9-2.4Z"/></svg></a>
-    </div>
-
-    <dialog id="orderModal">
-      <button class="modal-close" type="button" aria-label="Закрыть">×</button>
-      <div class="modal-icon">☎</div><h2 data-i18n="calcModalTitle">Свяжемся для точного расчёта</h2><p id="modalSummary" data-i18n="calcModalText">Ваш выбор сохранён. Оставьте имя и номер — менеджер объяснит точную стоимость.</p>
-      <div class="modal-selection" id="modalSelection" aria-live="polite"></div>
-      <form id="orderForm" novalidate><label><span data-i18n="name">Ваше имя</span><input required name="customerName" autocomplete="name" placeholder="Ваше имя" /></label><label><span data-i18n="phone">Номер телефона</span><span class="phone-input"><b>+998</b><input required name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="90 123 45 67" /></span></label><p class="form-inline-error" id="orderFormError" role="alert" hidden></p><button class="primary-button full" type="submit" data-i18n="callbackSubmit">Оставить номер</button></form>
-    </dialog>
-
-    <dialog id="discountModal" class="discount-modal">
-      <button class="modal-close discount-modal-close" type="button" aria-label="Закрыть">×</button>
-      <div class="discount-modal-badge">★</div>
-      <span class="kicker" data-i18n="firstOfferKicker">Для новых клиентов</span>
-      <h2 data-i18n="discountPopupTitle">Получите специальную скидку на первый заказ</h2>
-      <p data-i18n="discountPopupText">Зарегистрируйтесь прямо сейчас, чтобы получить специальную скидку. Поможем оформить заказ.</p>
-      <form id="discountForm" novalidate>
-        <label><span data-i18n="name">Ваше имя</span><input required name="name" placeholder="Ваше имя" /></label>
-        <label><span data-i18n="phone">Номер телефона</span><span class="phone-input"><b>+998</b><input required name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="90 123 45 67" /></span></label>
-        <p class="form-inline-error" role="alert" hidden></p>
-        <button class="primary-button full coral" type="submit" data-i18n="getDiscount">Получить специальную скидку</button>
-        <small data-i18n="discountConsent">Номер используется только для связи с вами.</small>
-      </form>
-    </dialog>
-
-    <div class="toast" id="toast"><b>✓</b><span data-i18n="success">Спасибо! Скоро мы свяжемся с вами.</span></div>
-    <script src="shared.js?v=30"></script>
-    <script src="app.js?v=12"></script>
-  </body>
-</html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; font-src 'self' data:; form-action 'none'; connect-src 'self' https://goclean-leads.bositkhans01.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; object-src 'none'"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Клининг в Ташкенте для дома и бизнеса — GoClean</title><meta name="description" content="Клининг в Ташкенте для квартир, домов, офисов и коммерческих объектов. Оставьте имя и телефон — оператор уточнит детали и стоимость."><link rel="canonical" href="https://go-clean.uz/ru/"><link rel="alternate" hreflang="uz" href="https://go-clean.uz/"><link rel="alternate" hreflang="ru" href="https://go-clean.uz/ru/"><link rel="alternate" hreflang="x-default" href="https://go-clean.uz/"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://go-clean.uz/#organization", "name": "GoClean", "url": "https://go-clean.uz/", "telephone": "+998 97 707 15 15", "email": "hello@goclean.uz", "areaServed": {"@type": "City", "name": "Ташкент"}}, {"@type": "WebPage", "@id": "https://go-clean.uz/ru/#webpage", "url": "https://go-clean.uz/ru/", "name": "Клининг в Ташкенте для дома и бизнеса — GoClean", "inLanguage": "ru", "about": {"@id": "https://go-clean.uz/#organization"}}]}</script><link rel="stylesheet" href="/site.css?v=34"><script defer src="/site.js?v=34"></script></head><body data-name="" data-path="/ru/" data-slug="" id="top">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewbox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+<symbol id="ne" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></symbol>
+<symbol id="plus" viewbox="0 0 24 24"><path d="M4 12h16M12 4v16"></path></symbol>
+<symbol id="call" viewbox="0 0 24 24"><path d="M8.1 3.3 10 7.7a1.6 1.6 0 0 1-.3 1.7L8.3 11a13.7 13.7 0 0 0 4.8 4.7l1.5-1.4a1.6 1.6 0 0 1 1.7-.3l4.4 1.9a1.5 1.5 0 0 1 .9 1.8l-.6 2.4a2.2 2.2 0 0 1-2.3 1.6A18.4 18.4 0 0 1 2.3 5.3 2.2 2.2 0 0 1 4 3l2.3-.6a1.5 1.5 0 0 1 1.8.9Z"></path></symbol>
+<symbol id="bars" viewbox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></symbol>
+<symbol id="close" viewbox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"></path></symbol>
+<symbol id="home" viewbox="0 0 28 28"><path d="M3 12 14 3l11 9M6 10v14h16V10M12 24v-8h4v8"></path></symbol>
+<symbol id="sofa" viewbox="0 0 28 28"><path d="M6 12V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4M8 17h12v-2a3 3 0 1 1 6 0v4a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-4a3 3 0 1 1 6 0ZM6 22v2m16-2v2"></path></symbol>
+<symbol id="building" viewbox="0 0 28 28"><path d="M3 24h22M6 23V4h11v19m0-12h6v12M10 9h3m-3 5h3m-3 5h3"></path></symbol>
+<symbol id="star" viewbox="0 0 28 28"><path d="M12 4c.9 8 2 9.1 10 10-8 .9-9.1 2-10 10-.9-8-2-9.1-10-10 8-.9 9.1-2 10-10Zm10-1v6m-3-3h6"></path></symbol>
+<symbol id="glint" viewbox="0 0 28 28"><path d="M11.5 4C13 12 14 13 21 14.5c-7 1.5-8 2.5-9.5 10.5C10 17 9 16 2 14.5 9 13 10 12 11.5 4Z"></path><path d="M21.5 1.8v7M18 5.3h7M22 20v5m-2.5-2.5h5"></path></symbol>
+<symbol id="more" viewbox="0 0 40 18"><path d="m3 3 6 6-6 6" opacity=".32"></path><path d="m16 3 6 6-6 6" opacity=".64"></path><path d="m29 3 6 6-6 6"></path></symbol>
+</svg>
+<a class="skip" data-t="skip" href="#main">К содержанию</a>
+<header><div class="wrap bar">
+<a aria-current="page" class="brand" data-path="/ru/" href="/ru/"><img alt="GoClean" height="172" src="/art/logo.webp" width="400"/></a>
+<nav aria-label="Меню" class="main-nav" data-label="nav"><a data-path="/ru/services.html" href="/ru/services.html">Услуги</a><a data-path="/ru/business.html" href="/ru/business.html">Для бизнеса</a><a data-path="/ru/blog.html" href="/ru/blog.html">Советы</a><a data-path="/ru/about.html" href="/ru/about.html">О нас</a><a data-path="/ru/contact.html" href="/ru/contact.html">Контакты</a></nav>
+<div class="actions">
+<div aria-label="Выбор языка" class="language" data-label="language" role="group">
+<a aria-label="UZ" aria-pressed="false" data-lang="uz" data-path="/" href="/" hreflang="uz">UZ</a><a aria-current="page" aria-label="Русский" aria-pressed="true" data-lang="ru" data-path="/ru/" href="/ru/" hreflang="ru">RU</a></div>
+<a class="phone" href="tel:+998977071515"><svg aria-hidden="true"><use href="#call"></use></svg><span>+998 97 707 15 15</span></a>
+<button aria-controls="drawer" aria-expanded="false" aria-label="Меню" data-label="nav" id="menu" type="button"><svg aria-hidden="true"><use href="#bars"></use></svg></button>
+</div></div></header>
+<dialog aria-label="Меню" data-label="nav" id="drawer"><div class="drawer-in"><div class="dialog-top"><b data-t="nav">Меню</b><button aria-label="Закрыть" class="dismiss" data-label="close"><svg aria-hidden="true"><use href="#close"></use></svg></button></div><nav><a data-path="/ru/services.html" href="/ru/services.html">Услуги<svg aria-hidden="true" class=""><use href="#arrow"></use></svg></a><a data-path="/ru/business.html" href="/ru/business.html">Для бизнеса<svg aria-hidden="true" class=""><use href="#arrow"></use></svg></a><a data-path="/ru/blog.html" href="/ru/blog.html">Советы<svg aria-hidden="true" class=""><use href="#arrow"></use></svg></a><a data-path="/ru/about.html" href="/ru/about.html">О нас<svg aria-hidden="true" class=""><use href="#arrow"></use></svg></a><a data-path="/ru/contact.html" href="/ru/contact.html">Контакты<svg aria-hidden="true" class=""><use href="#arrow"></use></svg></a><a data-path="/laundry/" href="/laundry/">GoClean Laundry<svg aria-hidden="true" class=""><use href="#arrow"></use></svg></a></nav>
+<div class="action-pair">
+<button aria-haspopup="dialog" class="primary order" data-request="" type="button"><svg aria-hidden="true" class="mark" viewBox="0 0 28 28"><use href="#glint"></use></svg><span data-t="action">Заказать уборку</span><svg aria-hidden="true" class="trail" viewBox="0 0 40 18"><use href="#more"></use></svg></button>
+<a class="dial" href="tel:+998977071515"><svg aria-hidden="true"><use href="#call"></use></svg><span data-t="dial">Позвонить</span></a>
+</div></div></dialog>
+<main id="main">
+<section aria-labelledby="headline" class="intro home-intro">
+<div class="wrap headline">
+<span class="home-city"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.7"></circle></svg>Ташкент</span><h1 id="headline"><span data-t="head1">Вы отдыхаете.</span> <span data-t="head2">Мы убираем.</span> </h1>
+<div class="pitch"><p data-t="pitch">Профессиональная команда, собственное оборудование и внимание к каждой детали.</p><ul class="home-assurances" role="list"><li><svg aria-hidden="true" height="20" viewBox="0 0 20 20" width="20"><path d="m5.5 10 3 3.1 6.1-6.2"></path></svg><span>Без предоплаты</span></li><li><svg aria-hidden="true" height="20" viewBox="0 0 20 20" width="20"><path d="m5.5 10 3 3.1 6.1-6.2"></path></svg><span>Если результат не устроит, уберём повторно бесплатно</span></li></ul></div>
+<picture class="sky"><source media="(max-width:740px) and (orientation:portrait)" srcset="/art/dawn.webp"/><img alt="Специалист в перчатках протирает столешницу салфеткой из микрофибры" data-alt="photo" fetchpriority="high" height="941" id="hero" src="/art/day.webp" width="1672"/></picture>
+<div class="action-pair">
+<button aria-haspopup="dialog" class="primary order" data-request="" type="button"><svg aria-hidden="true" class="mark" viewBox="0 0 28 28"><use href="#glint"></use></svg><span data-t="action">Заказать уборку</span><svg aria-hidden="true" class="trail" viewBox="0 0 40 18"><use href="#more"></use></svg></button>
+<a class="dial" href="tel:+998977071515"><svg aria-hidden="true"><use href="#call"></use></svg><span data-t="dial">Позвонить</span></a>
+</div>
+</div>
+</section>
+<section aria-labelledby="serv-title" class="pad services" id="services"><div class="wrap service-grid">
+<div class="choices">
+<h2 data-t="serviceTitle" id="serv-title">Услуги по уборке</h2>
+<p class="lead" data-t="choice">Выберите услугу и оставьте заявку.</p>
+<div id="catalog"><details name="services"><summary><svg aria-hidden="true" class="type"><use href="#home"></use></svg><span>Дома и квартиры<small>Генеральная уборка, уборка после ремонта и мытьё окон</small></span><svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><ul class="service-links"><li><a data-path="/ru/general-cleaning.html" href="/ru/general-cleaning.html">Генеральная уборка<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/after-renovation-cleaning.html" href="/ru/after-renovation-cleaning.html">Уборка после ремонта<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/window-cleaning.html" href="/ru/window-cleaning.html">Мойка окон и рам<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li></ul></details><details name="services"><summary><svg aria-hidden="true" class="type"><use href="#sofa"></use></svg><span>Мебель и текстиль<small>Диваны, кресла, ковры, шторы и пледы</small></span><svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><ul class="service-links"><li><a data-path="/ru/furniture-cleaning.html" href="/ru/furniture-cleaning.html">Химчистка диванов и кресел<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/carpet-cleaning.html" href="/ru/carpet-cleaning.html">Чистка ковров<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/curtain-cleaning.html" href="/ru/curtain-cleaning.html">Чистка штор<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/blanket-cleaning.html" href="/ru/blanket-cleaning.html">Чистка пледов<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li></ul></details><details name="services"><summary><svg aria-hidden="true" class="type"><use href="#building"></use></svg><span>Офисы и территория<small>Офисы, фасады, витрины, мрамор и брусчатка</small></span><svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><ul class="service-links"><li><a data-path="/ru/office-cleaning.html" href="/ru/office-cleaning.html">Уборка офисов<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/facade-cleaning.html" href="/ru/facade-cleaning.html">Мойка фасадов и витрин<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/marble-cleaning.html" href="/ru/marble-cleaning.html">Очистка мрамора<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/paving-cleaning.html" href="/ru/paving-cleaning.html">Мойка брусчатки<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li></ul></details><details name="services"><summary><svg aria-hidden="true" class="type"><use href="#star"></use></svg><span>Специальная уборка<small>Уборка после пожара или затопления, удаление запахов и плесени, дезинфекция</small></span><svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><ul class="service-links"><li><a data-path="/ru/emergency-cleaning.html" href="/ru/emergency-cleaning.html">Уборка после затопления или пожара<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/odor-removal.html" href="/ru/odor-removal.html">Устранение неприятных запахов<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/mold-removal.html" href="/ru/mold-removal.html">Очистка поверхностей от плесени<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li><li><a data-path="/ru/disinfection.html" href="/ru/disinfection.html">Дезинфекция<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></li></ul></details></div><a class="round-link" data-path="/ru/services.html" href="/ru/services.html">Все услуги<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></div>
+<img alt="Чистка обивки дивана" data-alt="photo2" height="1254" id="detail" loading="lazy" src="/art/detail.webp" width="1254"/>
+</div></section>
+<section aria-labelledby="steps-title" class="steps pad" id="steps"><div class="wrap">
+<h2 data-t="steps" id="steps-title">Как заказать уборку</h2>
+<ol id="process"><li><span class="num">01</span><h3>Свяжитесь с нами</h3><p>Позвоните или оставьте имя и номер телефона. Площадь можно уточнить позже.</p></li><li><span class="num">02</span><h3>Согласуйте время и цену</h3><p>Расскажите, каким комнатам и поверхностям уделить особое внимание. Обсудите с оператором объём работ, цену и время.</p></li><li><span class="num">03</span><h3>Примите работу</h3><p>После уборки пройдите по комнатам вместе с командой. Если что-то упустили, покажите это сотрудникам.</p></li></ol></div></section>
+<section aria-labelledby="faq-title" class="questions pad" id="faq"><div class="wrap faq-grid">
+<div class="q-head"><h2 data-t="questions" id="faq-title">Частые вопросы</h2><a class="round-link" data-path="/ru/blog.html" href="/ru/blog.html">Советы по уборке<svg aria-hidden="true" class=""><use href="#ne"></use></svg></a></div>
+<div id="faq-list"><details name="faqs"><summary>Когда я узнаю стоимость?<svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><p>Расскажите оператору, где нужна уборка. Он уточнит площадь и объём работ. Стоимость вы согласуете до начала уборки.</p></details><details name="faqs"><summary>Что входит в генеральную уборку?<svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><p>Тщательно убираем кухню и санузел, моем полы, плинтусы и открытые поверхности. Если нужно помыть окна, почистить ковры или мягкую мебель, скажите об этом заранее.</p></details><details name="faqs"><summary>Какую услугу выбрать после ремонта?<svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><p>Выберите «Уборку после ремонта». Расскажите, где остались строительная пыль, следы краски или клея. Вывоз мусора и мытьё высоких окон обсудите отдельно.</p></details><details name="faqs"><summary>Можно оставить заявку без точной площади?<svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><p>Да. Достаточно имени и телефона. Количество комнат и примерную площадь можно обсудить с оператором позже.</p></details><details name="faqs"><summary>Как подготовиться к уборке?<svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><p>Уберите личные вещи и документы. Заранее расскажите, на что обратить внимание, где есть деликатные поверхности и куда ограничен доступ.</p></details><details name="faqs"><summary>Как узнать об условиях скидки?<svg aria-hidden="true" class="plus"><use href="#plus"></use></svg></summary><p>Сообщите оператору, какая услуга вам нужна. Уточните, доступна ли скидка для вашего заказа и на каких условиях.</p><button class="inline" data-request="discount">Уточнить условия скидки<svg aria-hidden="true" class=""><use href="#arrow"></use></svg></button></details></div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap contact-in">
+<div class="c-main"><h2 data-t="talk">Свяжитесь с нами</h2>
+<div class="action-pair">
+<button aria-haspopup="dialog" class="primary order" data-request="" type="button"><svg aria-hidden="true" class="mark" viewBox="0 0 28 28"><use href="#glint"></use></svg><span data-t="action">Заказать уборку</span><svg aria-hidden="true" class="trail" viewBox="0 0 40 18"><use href="#more"></use></svg></button>
+<a class="dial" href="tel:+998977071515"><svg aria-hidden="true"><use href="#call"></use></svg><span data-t="dial">Позвонить</span></a>
+</div></div>
+<div class="contacts">
+<a href="tel:+998977071515">+998 97 707 15 15<svg aria-hidden="true"><use href="#ne"></use></svg></a>
+<p>hello@goclean.uz</p><p data-t="address">Ташкент, 8-й проезд Регистон, 6</p>
+</div>
+<nav aria-label="Меню" class="foot-nav"><a data-path="/ru/services.html" href="/ru/services.html">Услуги</a><a data-path="/ru/business.html" href="/ru/business.html">Для бизнеса</a><a data-path="/ru/blog.html" href="/ru/blog.html">Советы</a><a data-path="/ru/about.html" href="/ru/about.html">О нас</a><a data-path="/ru/contact.html" href="/ru/contact.html">Контакты</a><a data-path="/ru/office-cleaning.html" href="/ru/office-cleaning.html">Уборка офисов</a><a data-path="/ru/business-request.html" href="/ru/business-request.html">Заявка для бизнеса</a><a data-path="/laundry/" href="/laundry/">GoClean Laundry</a><a data-path="/ru/privacy.html" href="/ru/privacy.html">Конфиденциальность</a><a data-path="/ru/terms.html" href="/ru/terms.html">Условия</a></nav><div class="base"><span>© GoClean</span><a href="#top"><span data-t="top">Наверх</span><svg aria-hidden="true"><use href="#arrow"></use></svg></a></div>
+</div></footer>
+<dialog aria-labelledby="dialog-title" id="enquiry"><div class="sheet">
+<button aria-label="Закрыть" class="dismiss" data-label="close"><svg aria-hidden="true"><use href="#close"></use></svg></button>
+<h2 data-t="action" id="dialog-title">Заказать уборку</h2>
+<p id="selection"></p><p id="next-step"></p>
+<form method="post" autocomplete="off" id="callback" novalidate=""><input type="text" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" hidden style="display:none">
+<label data-t="name" for="your-name">Ваше имя</label>
+<input aria-describedby="name-error" autocomplete="name" id="your-name" name="name" maxlength="72" required="" type="text"/>
+<small class="error" id="name-error"></small>
+<label data-t="phone" for="your-phone">Номер телефона</label>
+<input aria-describedby="phone-error" autocomplete="tel" id="your-phone" name="phone" inputmode="tel" placeholder="+998 90 000 00 00" required="" type="tel"/>
+<small class="error" id="phone-error"></small>
+<details id="optional"><summary><span data-t="area">Добавить площадь (необязательно)</span><svg aria-hidden="true"><use href="#plus"></use></svg></summary>
+<label data-t="sq" for="area">Примерная площадь, м²</label><input aria-describedby="area-error" id="area" name="area" inputmode="decimal" maxlength="10" type="text"/><small class="error" id="area-error"></small></details>
+<button class="primary" type="submit"><span data-t="send">Оставить заявку</span><svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+<p class="note" data-t="note" role="status">Отправка заявки не означает подтверждения заказа.</p>
+</form>
+<div class="result" hidden=""><p data-t="sent" role="status">Спасибо! Оператор свяжется с вами, чтобы уточнить детали.</p><button class="primary dismiss" data-t="close" type="button">Закрыть</button></div>
+</div></dialog>
+</body></html>

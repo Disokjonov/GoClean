@@ -5,6 +5,9 @@ import { serviceContent } from "./service-content.mjs";
 
 const client = new URL("../dist/client/", import.meta.url);
 const read = file => readFile(new URL(file, client), "utf8");
+if ((await read("index.html")).includes('src="/site.js?v=34"')) {
+  await import("./validate-v34.mjs");
+} else {
 const organizationId = "https://go-clean.uz/#organization";
 const jsonLdBlocks = html => [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)]
   .map(([, source]) => JSON.parse(source));
@@ -938,3 +941,4 @@ for (const page of publicPages.filter(page => page.startsWith("ru/") && !["ru/se
 assert.ok(sitemap.includes("https://go-clean.uz/ru/services.html"), "sitemap must include RU services");
 
 console.log(`SEO artifact validated for ${publicPages.length} public pages and ${context.window.GOCLEAN_SERVICES.length} services.`);
+}

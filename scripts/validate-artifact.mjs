@@ -87,6 +87,9 @@ if (!telegramMessages[8]?.text.includes("Ofis") || !telegramMessages[8]?.text.in
   throw new Error("Legacy business payload details must remain intact");
 }
 
+// Shared Worker and platform checks apply to both frontends.
+const v34 = (await readFile("dist/client/index.html","utf8")).includes('src="/site.js?v=34"');
+if (!v34) {
 const source = await readFile("dist/client/shared.js", "utf8");
 if (!source.includes("/api/lead")) throw new Error("Lead endpoint is not wired into the client");
 if (!source.includes("icon.textContent=error?'!':'✓'")) throw new Error("Lead toast icon must reflect error state");
@@ -124,6 +127,7 @@ const russianServicesPage = await readFile("dist/client/ru/services.html", "utf8
 if ((russianServicesPage.match(/class="catalog-card"/g) || []).length !== 14) throw new Error("Russian catalog must contain all 14 services");
 if (!russianServicesPage.includes('data-language-switch="services.html"')) throw new Error("Russian catalog language switch is missing");
 if (!russianServicesPage.includes('data-service-lead=')) throw new Error("Russian catalog must preserve the short lead CTA");
+}
 const renderBlueprint = await readFile("render.yaml", "utf8");
 for (const authPath of ["/auth", "/auth.html"]) {
   if (!renderBlueprint.includes(`source: ${authPath}`)) throw new Error(`Render redirect is missing ${authPath}`);
@@ -151,6 +155,12 @@ for (const hiddenFile of ["dist/client/booking.html", "dist/client/booking.js"])
     if (error.code !== "ENOENT") throw error;
   }
 }
+if (v34) {
+  const client = await readFile("dist/client/site.js","utf8");
+  for (const feature of ["generate_lead", "phone_click", "goclean-leads.bositkhans01.workers.dev/api/lead", "payloadFor", "pending.has", "website", "businessService"]) {
+    if (!client.includes(feature)) throw new Error("Missing V3.4 integration: " + feature);
+  }
+} else {
 const general = await readFile("dist/client/general-cleaning.html", "utf8");
 if ((general.match(/public\/assets\/service-details\//g) || []).length !== 4) {
   throw new Error("General cleaning detail page must contain four visual service cards");
@@ -189,5 +199,6 @@ for (const file of ["privacy.html", "terms.html"]) {
 const serviceShell = await readFile("dist/client/service.html", "utf8");
 if (serviceShell.includes("const s = findService(slug)")) throw new Error("Unknown service slug must not fall back to General cleaning");
 if (!serviceShell.includes("Xizmat topilmadi")) throw new Error("Unknown service slug must show a not-found state");
+}
 console.log("Goclean artifact is valid.");
 

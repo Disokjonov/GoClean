@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import vm from 'node:vm';
+
+const origin = 'https://go-clean.uz';
+const client = 'dist/client';
+const read = file => readFile(join(client,file),'utf8');
+const match = (html,regex) => Array.from(html.matchAll(regex),m=>m[1]);
+const services = 'general-cleaning after-renovation-cleaning carpet-cleaning furniture-cleaning office-cleaning marble-cleaning window-cleaning curtain-cleaning facade-cleaning paving-cleaning blanket-cleaning emergency-cleaning odor-removal mold-removal disinfection'.split(' ');
+const pages = [...services,'services','business','blog','about','contact','cleaning-preparation-guide','post-renovation-cleaning-checklist','terms','privacy'];
+const inventory = ['/',...pages.map(name=>'/'+name+'.html')];
+const expected = inventory.flatMap(path=>[path,'/ru'+path]);
+const sitemap = match(await read('sitemap.xml'),/<loc>([^<]+)<\/loc>/g);
+assert.deepEqual(sitemap.sort(),expected.map(path=>origin+path).sort(),'Sitemap must list both versions of every public cleaning page once');
+const other = ['/laundry/','/laundry/ru/','/offer.html','/business-request.html','/ru/business-request.html','/legal.html','/service.html','/ru/search-general-cleaning.html'];
+const routes = [...expected,...other];
+const file = route => route.endsWith('/') ? route+'index.html' : route;
+const htmlFiles = new Set(routes.map(file));
+async function checkSource(dir=''){
+  for(const entry of await readdir(join('site-v34',dir),{withFileTypes:true})){
+    const path = join(dir,entry.name);
+    if(entry.isDirectory()) { await checkSource(path); continue; }
+    assert(entry.isFile() && (htmlFiles.has('/'+path) || /^(?:art\/[\w-]+\.(?:webp|woff2)|site\.css|site\.js|fonts\.txt|sitemap\.xml)$/.test(path)),path);
+    assert((await readFile(join('site-v34',path))).equals(await readFile(join(client,path))),path+' differs from source');
+  }
+}
+await checkSource();
+const js = await read('site.js');
+new vm.Script(js);
+for(const marker of ['G-E2XMQ78J2J','phone_click','generate_lead','goclean-leads.bositkhans01.workers.dev/api/lead','response.ok','pending.has','response.json()','language:','/api/lead','business','order','meta','callback','contact','discount','consultation']){
+  assert(js.includes(marker),marker);
+}
+assert(!/mockCount|mockContext|reviewData|testFail|Sinov nusxasi|Демонстрация|preventDefault\(\).*data-outbound/.test(js));
+const assets = new Set(match(await read('site.css'),/url\(["']?([^"')]+)["']?\)/g));
+const bodies = new Map();
+for(const path of routes){
+  const html = await read(file(path));
+  bodies.set(path,html);
+  const ru = path.startsWith('/ru/') || path.startsWith('/laundry/');
+  assert(html.includes('<html lang="'+(ru?'ru':'uz')+'">'),path);
+  assert(html.includes('data-path="'+path+'"'),path);
+  assert.equal((html.match(/<h1\b/g)||[]).length,1,path);
+  assert(!/Демонстрация|Sinov nusxasi|mockContext|demo-note|Bu sinov|noindex,nofollow|connect-src 'none'|data-outbound|calculator-card|id="calculator"/i.test(html),path);
+  assert(html.includes('href="/site.css?v=34"') && html.includes('src="/site.js?v=34"'),path);
+  const indexable=expected.includes(path)||path.startsWith('/laundry/');
+  assert(html.includes('name="robots" content="'+(indexable?'index':'noindex')+',follow"'),path);
+  if(indexable){
+    assert.deepEqual(match(html,/<link rel="canonical" href="([^"]+)"/g),[origin+(path.startsWith('/laundry/')?'/laundry/':path)],path);
+    assert(/<title>[^<]+<\/title>/.test(html)&&/<meta name="description" content="[^"]+"/.test(html),path);
+  }
+  if(expected.includes(path)){
+    const uz=path.replace(/^\/ru\//,'/');
+    for(const code of ['uz','ru','x-default']){
+      const dest=(code==='ru'?'/ru':'')+uz;
+      assert(html.includes('hreflang="'+code+'" href="'+origin+dest+'"'),path+' '+code);
+      if(code!=='x-default')assert(html.includes('data-lang="'+code+'" data-path="'+dest+'" href="'+dest+'"'),path+' switch '+code);
+    }
+  }
+  for(const href of match(html,/<a [^>]*?href="([^"]+)"/g)){
+    if(href.startsWith('#'))assert(html.includes('id="'+href.slice(1)+'"'),path+' '+href);
+    else if(href.startsWith('/'))assert(routes.includes(href.split(/[?#]/)[0]),path+' '+href);
+    else assert(/^(tel:|mailto:|https:\/\/(t\.me\/|policies\.google\.com\/))/.test(href),path+' '+href);
+  }
+  for(const src of match(html,/\b(?:src|srcset)="([^"]+)"/g)){
+    assert(src.startsWith('/'),path+' '+src);
+    assets.add(src.split('?')[0]);
+  }
+  for(const form of match(html,/(<form\b[\s\S]*?<\/form>)/g)){
+    for(const key of ['name','phone'])assert(new RegExp('<input [^>]*name="'+key+'"[^>]*required').test(form),path+' '+key);
+    assert(form.includes('method="post"') && form.includes('name="website"'),path);
+    assert(!/<(?:input|textarea)[^>]*(?:name="area"|name="message"|id="area")[^>]*required/.test(form),path);
+  }
+  const nodes=match(html,/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
+    .map(s=>JSON.parse(s)).flatMap(x=>x['@graph']||[x]);
+  const slug=path.split('/').pop().split('.')[0];
+  if(services.includes(slug)){
+    const crumbs = nodes.filter(n=>n['@type']==='BreadcrumbList');
+    assert.equal(crumbs.length,1,path);
+    const links = match(html.match(/<div class="breadcrumbs">([\s\S]*?)<\/div>/)?.[1]||'',/href="([^"]+)"/g);
+    const section=(ru?'/ru':'')+(slug==='office-cleaning'?'/business.html':'/services.html');
+    assert.equal(links[1],section,path);
+    assert.equal(crumbs[0].itemListElement[1].item,origin+section,path);
+    assert(nodes.some(n=>n['@type']==='Service'),path);
+    assert(html.includes('/art/'+slug+'.webp'),path);
+  }
+  if(slug==='services')assert.equal(match(html,/data-item="([^"]+)"/g).length,15,path);
+  if(slug==='blog')for(const post of ['cleaning-preparation-guide','post-renovation-cleaning-checklist'])assert(html.includes('href="'+(ru?'/ru/':'/')+post+'.html"'),path);
+  if(path.startsWith('/laundry/')){
+    const rows = source => match(source,/<tbody[^>]*>([\s\S]*?)<\/tbody>/g)
+      .flatMap(t=>match(t,/<tr[^>]*>([\s\S]*?)<\/tr>/g)).map(row=>row.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());
+    assert.equal(rows(html).length,68);
+    assert.deepEqual(rows(html),rows(await readFile('laundry/index.html','utf8')),path);
+  }
+}
+for(const src of assets)assert((await readFile(join(client,src))).length>0,src);
+console.log('GoClean release verified: 58 pages, 25 language pairs, 30 services, 2 × 68 Laundry prices and all linked assets.');

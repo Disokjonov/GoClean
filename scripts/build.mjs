@@ -1225,3 +1225,8 @@ const manifest = JSON.parse(await readFile(resolve(output, ".openai", "hosting.j
 if (manifest.static) throw new Error("Worker build cannot use static.directory");
 console.log("Goclean Worker artifact built.");
 
+
+// Retain legacy static assets and the existing server bundle. The reviewed V3.4
+// source owns the final public HTML, sitemap, fonts, styles and lead client.
+await cp(resolve(root, "site-v34"), resolve(output, "client"), { recursive: true });
+await import("./validate-v34.mjs");
