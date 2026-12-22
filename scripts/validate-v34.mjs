@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import vm from 'node:vm';
 
+import {publicPath,publicText} from './public-paths.mjs';
 const origin = 'https://go-clean.uz';
 const client = 'dist/client';
 const read = file => readFile(join(client,file),'utf8');
@@ -12,7 +13,7 @@ const pages = [...services,'services','business','blog','about','contact','clean
 const inventory = ['/',...pages.map(name=>'/'+name+'.html')];
 const expected = inventory.flatMap(path=>[path,'/ru'+path]);
 const sitemap = match(await read('sitemap.xml'),/<loc>([^<]+)<\/loc>/g);
-assert.deepEqual(sitemap.sort(),expected.map(path=>origin+path).sort(),'Sitemap must list both versions of every public cleaning page once');
+assert.deepEqual(sitemap.sort(),expected.map(path=>origin+publicPath(path)).sort(),'Sitemap must list both versions of every public cleaning page once');
 const other = ['/laundry/','/laundry/ru/','/offer.html','/business-request.html','/ru/business-request.html','/legal.html','/service.html','/ru/search-general-cleaning.html'];
 const routes = [...expected,...other];
 const file = route => route.endsWith('/') ? route+'index.html' : route;
@@ -22,7 +23,9 @@ async function checkSource(dir=''){
     const path = join(dir,entry.name);
     if(entry.isDirectory()) { await checkSource(path); continue; }
     assert(entry.isFile() && (htmlFiles.has('/'+path) || /^(?:art\/[\w-]+\.(?:webp|woff2)|site\.css|site\.js|fonts\.txt|sitemap\.xml)$/.test(path)),path);
-    assert((await readFile(join('site-v34',path))).equals(await readFile(join(client,path))),path+' differs from source');
+    const bytes=await readFile(join('site-v34',path));
+    const built=/\.(html|xml)$/.test(path)?Buffer.from(publicText(bytes.toString('utf8'))):bytes;
+    assert(built.equals(await readFile(join(client,path))),path+' differs from source');
   }
 }
 await checkSource();
@@ -36,30 +39,35 @@ const assets = new Set(match(await read('site.css'),/url\(["']?([^"')]+)["']?\)/
 const bodies = new Map();
 for(const path of routes){
   const html = await read(file(path));
+  const clean=publicPath(path);
+  if(clean.startsWith('/uz/'))assert.equal(await read(clean+'.html'),html,clean+' alias');
+  assert(!/(?:href|data-path)="(?:https:\/\/go-clean\.uz)?\/(?:ru\/|uz\/)?[a-z-]+\.html[?#"]/.test(html.replace(/<body [^>]+>/,'')),path+' legacy navigation');
+  assert(!/https:\/\/go-clean\.uz\/[^"<> ]*\.html/.test(html),path+' legacy SEO');
+
   bodies.set(path,html);
   const ru = path.startsWith('/ru/') || path.startsWith('/laundry/');
   assert(html.includes('<html lang="'+(ru?'ru':'uz')+'">'),path);
-  assert(html.includes('data-path="'+path+'"'),path);
+  assert(html.includes('data-path="'+clean+'"'),path);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,path);
   assert(!/Демонстрация|Sinov nusxasi|mockContext|demo-note|Bu sinov|noindex,nofollow|connect-src 'none'|data-outbound|calculator-card|id="calculator"/i.test(html),path);
-  assert(html.includes('href="/site.css?v=34"') && html.includes('src="/site.js?v=34"'),path);
+  assert(html.includes('href="/site.css?v=35"') && html.includes('src="/site.js?v=35"'),path);
   const indexable=expected.includes(path)||path.startsWith('/laundry/');
   assert(html.includes('name="robots" content="'+(indexable?'index':'noindex')+',follow"'),path);
   if(indexable){
-    assert.deepEqual(match(html,/<link rel="canonical" href="([^"]+)"/g),[origin+(path.startsWith('/laundry/')?'/laundry/':path)],path);
+    assert.deepEqual(match(html,/<link rel="canonical" href="([^"]+)"/g),[origin+(path.startsWith('/laundry/')?'/laundry/':clean)],path);
     assert(/<title>[^<]+<\/title>/.test(html)&&/<meta name="description" content="[^"]+"/.test(html),path);
   }
   if(expected.includes(path)){
     const uz=path.replace(/^\/ru\//,'/');
     for(const code of ['uz','ru','x-default']){
-      const dest=(code==='ru'?'/ru':'')+uz;
+      const dest=publicPath((code==='ru'?'/ru':'')+uz);
       assert(html.includes('hreflang="'+code+'" href="'+origin+dest+'"'),path+' '+code);
       if(code!=='x-default')assert(html.includes('data-lang="'+code+'" data-path="'+dest+'" href="'+dest+'"'),path+' switch '+code);
     }
   }
   for(const href of match(html,/<a [^>]*?href="([^"]+)"/g)){
     if(href.startsWith('#'))assert(html.includes('id="'+href.slice(1)+'"'),path+' '+href);
-    else if(href.startsWith('/'))assert(routes.includes(href.split(/[?#]/)[0]),path+' '+href);
+    else if(href.startsWith('/'))assert(routes.map(publicPath).includes(href.split(/[?#]/)[0]),path+' '+href);
     else assert(/^(tel:|mailto:|https:\/\/(t\.me\/|policies\.google\.com\/))/.test(href),path+' '+href);
   }
   for(const src of match(html,/\b(?:src|srcset)="([^"]+)"/g)){
@@ -78,14 +86,14 @@ for(const path of routes){
     const crumbs = nodes.filter(n=>n['@type']==='BreadcrumbList');
     assert.equal(crumbs.length,1,path);
     const links = match(html.match(/<div class="breadcrumbs">([\s\S]*?)<\/div>/)?.[1]||'',/href="([^"]+)"/g);
-    const section=(ru?'/ru':'')+(slug==='office-cleaning'?'/business.html':'/services.html');
+    const section=publicPath((ru?'/ru':'')+(slug==='office-cleaning'?'/business.html':'/services.html'));
     assert.equal(links[1],section,path);
     assert.equal(crumbs[0].itemListElement[1].item,origin+section,path);
     assert(nodes.some(n=>n['@type']==='Service'),path);
     assert(html.includes('/art/'+slug+'.webp'),path);
   }
   if(slug==='services')assert.equal(match(html,/data-item="([^"]+)"/g).length,15,path);
-  if(slug==='blog')for(const post of ['cleaning-preparation-guide','post-renovation-cleaning-checklist'])assert(html.includes('href="'+(ru?'/ru/':'/')+post+'.html"'),path);
+  if(slug==='blog')for(const post of ['cleaning-preparation-guide','post-renovation-cleaning-checklist'])assert(html.includes('href="'+(ru?'/ru/':'/uz/')+post+'"'),path);
   if(path.startsWith('/laundry/')){
     const rows = source => match(source,/<tbody[^>]*>([\s\S]*?)<\/tbody>/g)
       .flatMap(t=>match(t,/<tr[^>]*>([\s\S]*?)<\/tr>/g)).map(row=>row.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());

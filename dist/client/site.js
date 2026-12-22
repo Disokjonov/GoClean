@@ -3,6 +3,12 @@
 const $=(s,n=document)=>n.querySelector(s),all=(s,n=document)=>Array.from(n.querySelectorAll(s));
 const lang=()=>document.documentElement.lang==='ru';
 
+// Replace legacy addresses without dropping campaign parameters or fragments.
+const canonicalPath=document.body.dataset.path;
+if(/^\/(?:ru|uz)\/[a-z-]+$|^\/offer$/.test(canonicalPath) && location.pathname!==canonicalPath
+   && /^https?:$/.test(location.protocol)){
+  history.replaceState(history.state,'',canonicalPath+location.search+location.hash);
+}
 const live = ['go-clean.uz','www.go-clean.uz','goclean-uz.onrender.com'].includes(location.hostname);
 const analytics = live && document.body.dataset.slug !== 'laundry';
 if (analytics) {
@@ -56,11 +62,12 @@ function page(){
    const dest=pathFor(k);
    if(/^\/(ru\/)?(services|general-cleaning|furniture-cleaning|carpet-cleaning|curtain-cleaning|window-cleaning|paving-cleaning|blanket-cleaning|after-renovation-cleaning|facade-cleaning|office-cleaning|marble-cleaning|emergency-cleaning|mold-removal|odor-removal|disinfection|privacy|terms)\.html$/.test(dest)){
      if(route==='/legal.html')tracking.delete('type');
-     location.replace(dest+(tracking.size?'?'+tracking:'')+location.hash);
+     const publicDest=(dest.startsWith('/ru/')?'':'/uz')+dest.slice(0,-5);
+     location.replace(publicDest+(tracking.size?'?'+tracking:'')+location.hash);
      return;
    }
  }
- const incoming=route.endsWith('/business-request.html') ? context(params) : {};
+ const incoming=route.endsWith('/business-request') ? context(params) : {};
  const menu=$('#menu'),drawer=$('#drawer'),dlg=$('#enquiry'),form=$('#callback'),optional=$('#optional'),person=$('#your-name'),phone=$('#your-phone'),area=$('#area'),submit=$('button[type=submit]',form),result=$('.result',dlg);
  const slug=document.body.dataset.slug,base=document.body.dataset.name;
  const lab=tr('Buyurtma berish','Заказать уборку'),send=submit.innerText,done=tr('Ariza qabul qilindi','Заявка принята');
@@ -104,7 +111,7 @@ function page(){
   form.dataset.discount=String(discount);
   form.dataset.business=String(!!d.option||['office-cleaning','business-request','business'].includes(slug));
   form.dataset.businessService=intent.service||'';
-  dlg.showModal();dlg.scrollTop=0;person.focus({preventScroll:true});
+  reveal(dlg);person.focus({preventScroll:true});
  }
  function reset(){
   stamp++;form.reset();form.hidden=false;result.hidden=true;optional.open=false;submit.disabled=false;submit.firstElementChild.textContent=send;
@@ -115,23 +122,131 @@ function page(){
   $('.note',form).setAttribute('role','status');
   form.removeAttribute('aria-busy');
  }
- listen(menu,'click',()=>{drawer.showModal();menu.setAttribute('aria-expanded','true')});
- listen(drawer,'close',()=>menu.setAttribute('aria-expanded','false'));listen(dlg,'close',reset);
- listen(matchMedia('(max-width:960px)'),'change',e=>{if(!e.matches)drawer.close()});
- all('dialog').forEach(d=>listen(d,'click',e=>{if(e.target===d||e.target.closest('.dismiss'))d.close()}));
- function anchor(id){
-  const el=document.getElementById(id); if(el){el.scrollIntoView({block:'start',behavior:'instant'});if(id!=='top'){el.tabIndex=-1;el.focus({preventScroll:true})}}
- }
- listen(document,'click',e=>{
-  const a=e.target.closest('a'),req=e.target.closest('[data-request]');
-  if(a&&a.closest('#drawer'))drawer.close();
-  if(req){e.preventDefault();drawer.close();open(req);return}
-  if(a?.getAttribute('href')?.startsWith('#')&&!a.getAttribute('href').startsWith('#/')){
-   e.preventDefault();anchor(a.getAttribute('href').slice(1));return
-  }
-  if(a?.hasAttribute('data-lang')&&a.getAttribute('aria-current')==='page'){e.preventDefault();return}
-  if(e.target.closest('[data-print-checklist]')){e.preventDefault();window.print()}
+ // One header keeps the language switch, links and focus order identical.
+ const header=$('body > header'),bar=$('.bar',header),hero=$('main .intro');
+ const call=$('header a[href^="tel:"]');
+ const quickCall=document.createElement('a');
+ quickCall.className='quick-call';
+ quickCall.href=call.href;
+ quickCall.setAttribute('aria-label',tr('Telefon qilish','Позвонить')+' '+call.textContent.trim());
+ quickCall.append(call.querySelector('svg').cloneNode(true));
+ header.after(quickCall);
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ // Touch screens can end :active before the next frame. Give a fast tap
+ // a short release without delaying a click, a call or an outgoing link.
+ listen(document,'pointerup',event=>{
+   if(event.pointerType!=='touch'||motion.matches)return;
+   const target=event.target.closest('button:not(:disabled),.primary,.primary-button,.dial,.quick-call,summary,.language a');
+   if(target && !target.closest('dialog:not(.is-shown)')){
+     target.animate?.([{scale:target.matches('summary')?'0.99':'0.964'},{scale:'1'}],
+       {duration:185,easing:'cubic-bezier(.22,.78,.24,1)'});
+   }
  });
+ const touchLayout=matchMedia('(max-width: 960px), (pointer: coarse)');
+ let pendingFrame=0,parked=false,floating=false;
+ function updateNav(){
+   pendingFrame=0;
+   const edge=header.getBoundingClientRect().bottom;
+   const away=edge < -18;
+   // scrollY rounds to device pixels, while the hero height may be fractional.
+   // A short return margin keeps the bar steady on small touch-scroll reversals.
+   const past=away && (hero ? hero.getBoundingClientRect().bottom <= (floating ? 12 : 1) : edge < (floating ? -56 : -68));
+   if(away!==parked){
+     parked=away;
+     header.classList.toggle('is-parked',away);
+     if(away && past)void bar.offsetHeight;
+   }
+   if(past!==floating){
+     floating=past;
+     header.classList.toggle('is-floating',past);
+     quickCall.classList.toggle('is-visible',past);
+   }
+   // Keep form fields and submit controls clear while the visitor is typing.
+   if(past && touchLayout.matches){
+     const x=quickCall.offsetLeft+quickCall.offsetWidth/2;
+     const y=quickCall.offsetTop+quickCall.offsetHeight/2;
+     const control=[y,y-22,y+22].some(top=>document.elementsFromPoint(x,top)
+       .some(el=>!quickCall.contains(el)&&el.closest('form, [data-checklist-field], .checklist-print-actions, .action-pair, .primary-button, .mini-order, summary, a[href^="tel:"]')));
+     quickCall.classList.toggle('is-clear',!!control);
+   }
+ }
+ function queueNav(){if(!pendingFrame)pendingFrame=requestAnimationFrame(updateNav)}
+ window.addEventListener('scroll',queueNav,{passive:true});
+ for(const event of ['resize','pageshow','load'])listen(window,event,queueNav);
+ if('ResizeObserver' in window){
+   const observer=new ResizeObserver(queueNav);
+   observer.observe(document.body);
+   if(hero)observer.observe(hero);
+ }
+ updateNav();
+
+ // Let the exit transition finish while the native dialog still owns focus.
+ const closing=new WeakMap();
+ function reveal(panel){
+   if(panel.open)return;
+   panel.showModal();
+   panel.scrollTop=0;
+   void panel.offsetHeight;
+   panel.classList.add('is-shown');
+ }
+ function dismiss(panel){
+   if(!panel.open)return Promise.resolve();
+   if(closing.has(panel))return closing.get(panel);
+   panel.classList.remove('is-shown');
+   const fade=panel.getAnimations?.().find(a=>a.transitionProperty==='opacity');
+   const finish=()=>{
+     if(!panel.classList.contains('is-shown')&&panel.open)panel.close();
+     closing.delete(panel);
+   };
+   if(!fade){finish();return Promise.resolve()}
+   const exit=fade.finished.then(finish,finish);
+   closing.set(panel,exit);
+   return exit;
+ }
+ listen(menu,'click',()=>{
+   reveal(drawer);
+   menu.setAttribute('aria-expanded','true');
+ });
+ listen(drawer,'close',()=>menu.setAttribute('aria-expanded','false'));
+ listen(dlg,'close',reset);
+ listen(matchMedia('(max-width:960px)'),'change',e=>{if(!e.matches)dismiss(drawer)});
+ for(const d of [drawer,dlg]){
+   listen(d,'cancel',e=>{e.preventDefault();dismiss(d)});
+   listen(d,'click',e=>{if(e.target===d||e.target.closest('.dismiss'))dismiss(d)});
+   listen(d,'close',()=>{d.classList.remove('is-shown');queueNav()});
+ }
+ function anchor(id,initial=false){
+   const el=document.getElementById(id);
+   if(!el)return;
+   el.scrollIntoView({block:'start',behavior:initial?'instant':'auto'});
+   if(id!=='top'){
+     el.tabIndex=-1;
+     el.focus({preventScroll:true});
+   }
+ }
+ listen(document,'click',async e=>{
+   const a=e.target.closest('a'),req=e.target.closest('[data-request]');
+   const fromDrawer=e.target.closest('#drawer');
+   if(req){
+     e.preventDefault();
+     if(fromDrawer){
+       if(closing.has(drawer))return;
+       await dismiss(drawer);
+     }
+     if(!dlg.open)open(req);
+     return;
+   }
+   if(a?.getAttribute('href')?.startsWith('#')){
+     e.preventDefault();
+     if(fromDrawer)await dismiss(drawer);
+     anchor(a.getAttribute('href').slice(1));
+     return;
+   }
+   if(a&&fromDrawer)dismiss(drawer);
+   if(a?.hasAttribute('data-lang')&&a.getAttribute('aria-current')==='page'){e.preventDefault();return}
+   if(e.target.closest('[data-print-checklist]')){e.preventDefault();window.print()}
+ });
+
  all('[data-filter]').forEach(btn=>listen(btn,'click',()=>{
   all('[data-filter]').forEach(b=>{b.setAttribute('aria-pressed',String(btn===b));b.classList.toggle('active',b===btn)});
   all('.catalog-card').forEach(el=>el.hidden=!(btn.dataset.filter==='all'||el.dataset.category===btn.dataset.filter))
@@ -180,7 +295,7 @@ function page(){
   if(!button)return;
   listen(f,'input',e=>{e.target.removeAttribute('aria-invalid');if(!isMain)out.hidden=true;else{const z=document.getElementById(e.target.getAttribute('aria-describedby'));if(z)z.textContent=''}});
   listen(f,'submit',async e=>{
-   e.preventDefault();if(button.disabled||pending.has(f)||!name||!num)return;
+   e.preventDefault();if((isMain&&closing.has(dlg))||button.disabled||pending.has(f)||!name||!num)return;
    const sq=size&&size.getClientRects().length?size.value.trim().replace(',','.'):'';
    const invalid=[[name,(name.value.match(/\p{L}/gu)||[]).length>=2&&name.value.trim().length<=80?'':nm],[num,valid(num.value.trim())?'':ph],[size,sq&&(!/^\d+(\.\d+)?$/.test(sq)||!Number.isFinite(+sq)||+sq<=0)?ar:''],[choice,choice&&!choice.value?tr('Xizmatni tanlang.','Выберите услугу.'):'']];
    let first;
@@ -229,7 +344,7 @@ function page(){
  function mirror(){all('[data-checklist-field]').forEach(el=>{let copy=el.nextElementSibling;if(!copy?.classList.contains('paper')){copy=document.createElement('span');copy.className='paper';el.after(copy)}copy.textContent=el.value||' '})}
  listen(window,'beforeprint',mirror);
 
- if(frag)requestAnimationFrame(()=>anchor(frag));
+ if(frag)requestAnimationFrame(()=>anchor(frag,true));
  document.body.dataset.ready='1';
 }
 page();

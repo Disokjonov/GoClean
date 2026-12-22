@@ -1164,3 +1164,103 @@ body[data-slug=contact] .inside .form-page{background:linear-gradient(#ebe6e1,#f
 .intro[data-art=disinfection]{--photo:url(art/disinfection.webp)}
 .intro[data-art=business]{--photo:url(art/business.webp)}
 .intro[data-art=laundry]{--photo:url(art/laundry.webp)}
+
+/* A single bar returns after the opening scene, without moving the page. */
+@media screen{
+ :root{--nav-top:max(10px,env(safe-area-inset-top));--nav-height:68px;--ease-out:cubic-bezier(.22,.78,.24,1)}
+ html{scroll-padding-top:calc(var(--nav-height) + var(--nav-top) + 12px)}
+ :root{--nav-clearance:calc(var(--nav-top) + var(--nav-height) + 14px)}
+ .intro + .pad{padding-top:max(var(--gap),var(--nav-clearance))}
+ .intro + .inside > :is(.brief,.company-intro,#linen):first-child{padding-top:var(--nav-clearance)}
+ header.is-parked{height:var(--headH);z-index:20}
+ header.is-parked .bar{
+  position:fixed;inset:var(--nav-top) 0 auto;margin:auto;
+  width:min(calc(100% - 48px),1240px);height:var(--nav-height);
+  padding:0 clamp(18px,2.25vw,34px);
+  border:1px solid #fff9;border-radius:99px;background:rgb(255 253 249 / .96);
+  box-shadow:0 6px 24px #261b1014,0 1px 5px #261b100a;
+  opacity:0;visibility:hidden;transform:translateY(calc(-100% - var(--nav-top) - 12px));
+  transition:transform .28s var(--ease-out),opacity .21s ease,visibility 0s .28s
+ }
+ @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.is-parked .bar{background:rgb(255 253 249 / .91);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ }
+ header.is-floating .bar{visibility:visible;opacity:1;transform:translateY(0);transition-delay:0s}
+ header.is-parked .brand{width:112px}
+ header.is-parked .main-nav{font-size:clamp(14px,1.12vw,16px);gap:clamp(12px,1.7vw,26px)}
+ header.is-parked .language,header.is-parked #menu{background:#eeebe7}
+ header.is-parked .language{grid-template-columns:repeat(2,44px)}
+ header.is-parked .actions{gap:clamp(10px,1.25vw,22px)}
+ header.is-parked .phone{font-size:15px;gap:7px}
+ body:has(#drawer[open]) header.is-floating .bar{opacity:0;transition:opacity .14s ease}
+ .quick-call{display:none}
+ @media(max-width:1080px){
+  header.is-parked .bar{width:calc(100% - 24px);padding-inline:16px}
+  header.is-parked .brand{width:100px}
+  header.is-parked .main-nav{gap:12px}
+  header.is-parked .phone{font-size:14px}
+ }
+ @media(max-width:960px){
+  :root{--nav-height:60px}
+  header.is-parked .bar{padding:0 7px 0 19px}
+  header.is-parked .actions{gap:8px}
+  header.is-parked #menu{width:44px;height:44px;margin:0}
+  header.is-parked .phone{display:none}
+  header.is-parked .brand{width:104px}
+  header.is-parked .language a{font-size:13px}
+  header.is-parked .exit-link{display:grid;align-items:center;min-height:44px;padding-inline:8px}
+ }
+ @media(max-width:960px),(pointer:coarse){
+  .quick-call{
+   position:fixed;z-index:18;display:grid;place-items:center;
+   right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));
+   width:54px;height:54px;border-radius:50%;background:var(--orange);color:var(--ink);
+   box-shadow:0 0 0 2px #fffc,0 5px 20px #2d130e29;
+   visibility:hidden;opacity:0;transform:translateY(12px) scale(.92);
+   transition:transform .26s var(--ease-out),opacity .18s ease,visibility 0s .26s,scale .16s ease
+  }
+  .quick-call svg{width:24px;height:24px;stroke-width:2}
+  .quick-call.is-visible:not(.is-clear){visibility:visible;opacity:1;transform:translateY(0) scale(1);transition-delay:0s}
+  .quick-call.is-clear,body:has(dialog[open],input:focus,textarea:focus,select:focus) .quick-call{
+   opacity:0!important;visibility:hidden!important;pointer-events:none;transition-delay:0s
+  }
+  .quick-call:hover{color:var(--ink)}
+  .quick-call:active{scale:.92}
+  body footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ }
+ @media(max-width:354px){
+  header.is-parked .bar{padding-left:14px}
+  header.is-parked .brand{width:88px}
+  header.is-parked .actions{gap:5px}
+ }
+ dialog[open]{
+  opacity:0;transform:translateY(12px) scale(.984);transition:opacity .16s ease,transform .18s ease;
+  scrollbar-width:thin
+ }
+ #drawer[open]{transform-origin:90% 0;transform:translateY(-14px) scale(.978)}
+ dialog[open]::backdrop{background:rgb(23 18 13 / 0);transition:background-color .2s ease}
+ dialog[open].is-shown,#drawer[open].is-shown{
+  transform:translateY(0) scale(1);opacity:1;
+  transition:opacity .2s ease,transform .29s var(--ease-out)
+ }
+ dialog[open].is-shown::backdrop{background:rgb(23 18 13 / .42)}
+ dialog[open]:not(.is-shown){pointer-events:none}
+ :where(button,a,summary):not(.quick-call){
+  transition:scale .18s var(--ease-out),color .16s ease,background-color .18s ease,box-shadow .2s ease
+ }
+ :is(button,.primary,.primary-button,.action-pair .dial,.inline,.text-link,
+ .mini-order,.round-link,.quick-link,.language a,.phone,.brand,#drawer nav a,.main-nav a,summary){
+  transition:scale .2s var(--ease-out),color .16s ease,background-color .2s ease,box-shadow .2s ease
+ }
+ :is(button:not(:disabled),.primary,.primary-button,.action-pair .dial,.inline,.text-link,
+ .mini-order,.round-link,.language a,.phone,.brand,#drawer nav a,.main-nav a):active{
+  scale:.967;transition-duration:.085s
+ }
+ #menu:active,.dismiss:active{scale:.91}
+ summary:active{scale:.989;transition-duration:.09s}
+ @media(prefers-reduced-motion:reduce){
+  *,*::before,*::after,dialog[open]::backdrop{transition:none!important;animation:none!important}
+  :is(button,a,summary):active{scale:1!important}
+ }
+}
+@media print{.quick-call,header.is-parked{display:none!important}}

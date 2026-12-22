@@ -1,3 +1,4 @@
+import { writePublicPages } from "./public-paths.mjs";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import vm from "node:vm";
@@ -1229,4 +1230,5 @@ console.log("Goclean Worker artifact built.");
 // Retain legacy static assets and the existing server bundle. The reviewed V3.4
 // source owns the final public HTML, sitemap, fonts, styles and lead client.
 await cp(resolve(root, "site-v34"), resolve(output, "client"), { recursive: true });
+await writePublicPages(resolve(output, "client"));
 await import("./validate-v34.mjs");
