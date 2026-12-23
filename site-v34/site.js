@@ -47,182 +47,11 @@ function entryContext(){
   return entry;
 }
 const entry=analytics&&canonicalPath&&!canonicalPath.endsWith('.html')?entryContext():null;
-// Optional, event-only analytics. The lead flow and GA4 are independent.
-let insight=()=>{};
-if (analytics && entry && /^(www\.)?go-clean\.uz$/.test(location.hostname)) {
-  try {
-    const consentKey='gc.insights.v1', ru=lang();
-    const label=ru?'Настройки аналитики':'Tahlil sozlamalari';
-    let storageError=false;
-    const readChoice=()=>{try{return storageError?'no':localStorage.getItem(consentKey)}catch{return null}};
-    const blocked=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
-    const allowed=()=>!blocked()&&readChoice()==='yes';
-    const names=new Set(['$pageview','form_start','phone_click','telegram_click','generate_lead']);
-    const leads=new Set(['order','callback','consultation','business','contact','meta','discount']);
-    const services=new Set(['general-cleaning','after-renovation-cleaning','carpet-cleaning',
-      'furniture-cleaning','office-cleaning','marble-cleaning','window-cleaning','curtain-cleaning',
-      'facade-cleaning','paving-cleaning','blanket-cleaning','emergency-cleaning','odor-removal',
-      'mold-removal','disinfection']);
-    const pages=new Set([...services,'about','blog','business','contact','services','terms','privacy',
-      'business-request','cleaning-preparation-guide','post-renovation-cleaning-checklist']);
-    const knownPath=path=>['/','/ru/','/offer'].includes(path)||
-      (/^\/(ru|uz)\/[a-z-]+$/.test(path)&&pages.has(path.split('/')[2]));
-    const serviceKeys=new Set([...services,'general-office','regular-office','warehouse','after-renovation']);
-    let sdk,loading=false,active=false;
-    const seen=new WeakSet();
-
-    // Rebuild the envelope at the last SDK hook. Never spread SDK defaults,
-    // campaign parameters, referrers, user input or arbitrary extra fields.
-    function filterEvent(event){
-      if(!active||!allowed()||!names.has(event?.event))return null;
-      const {token,distinct_id,service_slug,lead_source}=event.properties||{};
-      if(!token||!distinct_id)return null;
-      const properties={token,distinct_id,$process_person_profile:false,
-        site_language:ru?'ru':'uz',entry_channel:entry.channel};
-      if(knownPath(canonicalPath))properties.page_path=canonicalPath;
-      if(knownPath(entry.page))properties.entry_page=entry.page;
-      if(serviceKeys.has(service_slug))properties.service_slug=service_slug;
-      if(event.event==='generate_lead'&&leads.has(lead_source))properties.lead_source=lead_source;
-      return {event:event.event,uuid:event.uuid,timestamp:event.timestamp,properties};
-    }
-    insight=(event,service,source)=>{
-      if(!active||!allowed()||!names.has(event))return;
-      try{
-        const fields={};
-        if(serviceKeys.has(service))fields.service_slug=service;
-        if(event==='generate_lead'&&leads.has(source))fields.lead_source=source;
-        sdk.capture(event,fields);
-      }catch{}
-    };
-    document.addEventListener('focusin',e=>{
-      const form=e.target.closest?.('form');
-      if(!form||!active||!allowed()||seen.has(form))return;
-      seen.add(form);
-      insight('form_start',document.body.dataset.slug);
-    });
-    function sync(){
-      if(!allowed()){
-        const stop=active;
-        active=false;
-        if(stop)try{sdk.opt_out_capturing()}catch{}
-        return;
-      }
-      if(active||loading)return;
-      if(!window.posthog){
-        const script=document.createElement('script');
-        script.id='gc-analytics';script.async=true;
-        script.referrerPolicy='no-referrer';
-        script.src='https://us-assets.i.posthog.com/static/array.js';
-        loading=true;
-        script.onload=()=>{loading=false;if(window.posthog)sync()};
-        script.onerror=()=>{loading=false;script.remove()};
-        document.head.append(script);
-        return;
-      }
-      try {
-        if(!sdk){
-          const ph=window.posthog;
-          ph.init('phc_nXofdN4uShwrsUMYX4NM5AiS54YDnNEj6dkUPWRqQGor',{
-            api_host:'https://us.i.posthog.com',ui_host:'https://us.posthog.com',
-            defaults:'2026-08-30',person_profiles:'never',ip:false,
-            persistence:'memory',disable_persistence:true,request_batching:false,
-            save_campaign_params:false,save_referrer:false,store_google:false,
-            advanced_disable_flags:true,disable_external_dependency_loading:true,
-            disable_session_recording:true,autocapture:false,enable_heatmaps:false,
-            capture_pageview:false,capture_pageleave:false,capture_dead_clicks:false,
-            capture_performance:false,capture_exceptions:false,disable_surveys:true,
-            disable_web_experiments:true,disable_product_tours:true,disable_conversations:true,
-            mask_all_text:true,mask_all_element_attributes:true,before_send:filterEvent
-          });
-          sdk=ph;
-        }
-        if(!allowed())return;
-        if(sdk.has_opted_out_capturing())sdk.opt_in_capturing({captureEventName:false});
-        active=true;
-        insight('$pageview',document.body.dataset.slug);
-      }catch{active=false}
-    }
-
-    const footer=$('footer');
-    const edit=document.createElement('button');
-    edit.type='button';edit.className='insights-edit';edit.textContent=label;
-    const promptId='gc-analytics-prompt';
-    function ask(manual=false){
-      if(blocked())return;
-      document.getElementById(promptId)?.remove();
-      const q=document.createElement('aside');
-      q.id=promptId;q.className='ph-no-capture';
-      q.setAttribute('aria-label',label);
-      const info=document.createElement('p');
-      info.id='gc-analytics-description';
-      info.textContent=ru
-        ?'Разрешить PostHog учитывать просмотры страниц, нажатия на кнопки связи, начало и отправку заявок? Выбор можно изменить внизу страницы.'
-        :'PostHog orqali sahifa ko‘rishlari, aloqa tugmalariga bosishlar, boshlangan va yuborilgan arizalar sonini hisoblashga rozimisiz? Tanlovni sahifa pastida o‘zgartirishingiz mumkin.';
-      const actions=document.createElement('div');
-      q.append(info,actions);
-      const close=()=>{
-        const next=manual?edit:q.nextElementSibling;
-        q.remove();
-        if(next){
-          if(!manual&&!next.hasAttribute('tabindex')){
-            next.tabIndex=-1;
-            next.addEventListener('blur',()=>next.removeAttribute('tabindex'),{once:true});
-          }
-          next.focus({preventScroll:!manual});
-        }
-      };
-      q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
-      for(const [choice,title] of [['yes',ru?'Разрешить':'Roziman'],['no',ru?'Отклонить':'Rad etish']]){
-        const b=document.createElement('button');
-        b.type='button';b.textContent=title;
-        b.setAttribute('aria-describedby',info.id);
-        b.onclick=()=>{
-          try{localStorage.setItem(consentKey,choice);storageError=false}
-          catch{
-            // Quota may block writes while still allowing erasure of a stale opt-in.
-            storageError=true;
-            if(choice==='no')try{localStorage.removeItem(consentKey)}catch{}
-            sync();
-            info.textContent=ru?'Не удалось сохранить выбор. На этой странице PostHog отключён.':'Tanlov saqlanmadi. Bu sahifada PostHog o‘chirildi.';
-            return;
-          }
-          close();
-          sync();
-        };
-        actions.append(b);
-      }
-      const hero=$('main .intro');
-      if(hero&&!manual)hero.after(q);
-      else if(footer)footer.before(q);
-      else document.body.append(q);
-      if(manual){
-        q.scrollIntoView({block:'center',behavior:'instant'});
-        actions.firstChild.focus({preventScroll:true});
-      }
-    }
-    function reconcile(){
-      if(readChoice()||blocked())document.getElementById(promptId)?.remove();
-      sync();
-    }
-    if(!blocked()){
-      edit.onclick=()=>ask(true);
-      footer?.append(edit);
-      if(!readChoice())ask();
-      window.addEventListener('storage',e=>{
-        if(e.key===consentKey||e.key===null)reconcile();
-      });
-      window.addEventListener('pageshow',reconcile);
-      document.addEventListener('visibilitychange',()=>{if(!document.hidden)reconcile()});
-      sync();
-    }
-  }catch{}
-}
 function measure(event,service,extra={}){
   if(!entry)return;
   const context={site_language:document.documentElement.lang,entry_page:entry.page,entry_channel:entry.channel};
   if(service && /^[a-z-]{1,48}$/.test(service) && /(?:-cleaning|-removal|^disinfection|^regular-office|^general-office|^warehouse|^after-renovation)$/.test(service))
     context.service_slug=service;
-  insight(event,context.service_slug,extra.lead_source);
   try{window.gtag?.('event',event,{...context,...extra})}catch{ /* Never block a contact action. */ }
 }
 if (analytics) {
@@ -382,7 +211,7 @@ function page(){
      const x=quickCall.offsetLeft+quickCall.offsetWidth/2;
      const y=quickCall.offsetTop+quickCall.offsetHeight/2;
      const control=[y,y-22,y+22].some(top=>document.elementsFromPoint(x,top)
-       .some(el=>!quickCall.contains(el)&&el.closest('#gc-analytics-prompt, .insights-edit, form, [data-checklist-field], .checklist-print-actions, .action-pair, .primary-button, .mini-order, summary, a[href^="tel:"]')));
+       .some(el=>!quickCall.contains(el)&&el.closest('form, [data-checklist-field], .checklist-print-actions, .action-pair, .primary-button, .mini-order, summary, a[href^="tel:"]')));
      quickCall.classList.toggle('is-clear',!!control);
    }
  }

@@ -22,7 +22,7 @@ async function checkSource(dir=''){
   for(const entry of await readdir(join('site-v34',dir),{withFileTypes:true})){
     const path = join(dir,entry.name);
     if(entry.isDirectory()) { await checkSource(path); continue; }
-    assert(entry.isFile() && (htmlFiles.has('/'+path) || /^(?:art\/[\w-]+\.(?:webp|woff2)|site\.css|site\.js|office-print\.js|fonts\.txt|sitemap\.xml)$/.test(path)),path);
+    assert(entry.isFile() && (htmlFiles.has('/'+path) || /^(?:art\/[\w-]+\.(?:webp|woff2|avif)|site\.css|site\.js|office-print\.js|fonts\.txt|sitemap\.xml)$/.test(path)),path);
     const bytes=await readFile(join('site-v34',path));
     const built=/\.(html|xml)$/.test(path)?Buffer.from(publicText(bytes.toString('utf8'))):bytes;
     assert(built.equals(await readFile(join(client,path))),path+' differs from source');
@@ -36,6 +36,7 @@ async function checkContactPolicy(folder) {
     if(entry.isDirectory()){await checkContactPolicy(path);continue}
     if(!/\.(?:html?|js|json|txt|xml|svg|css)$/i.test(path))continue;
     const text=await readFile(path,'utf8');
+    assert.doesNotMatch(text,/posthog|gc\.insights\.|gc-analytics|insights-edit|ph-no-capture|phc_\w{16}/i,path+' still contains the retired analytics integration');
     assert.doesNotMatch(text,/mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\bemail\b|goclean[.]uz|@gocleanuz\b/i,path+' has a retired contact or domain');
     for(const url of match(text,/(https?:\/\/t\.me\/[^"'\s<>]+)/gi))
       assert.equal(url,'https://t.me/Cleango_wash',path+' Telegram destination');
@@ -50,6 +51,15 @@ for(const marker of ['G-E2XMQ78J2J','phone_click','telegram_click','entry_page',
 }
 assert(!/mockCount|mockContext|reviewData|testFail|Sinov nusxasi|Демонстрация|preventDefault\(\).*data-outbound/.test(js));
 const assets = new Set(match(await read('site.css'),/url\(["']?([^"')]+)["']?\)/g));
+const phoneMedia='(max-width: 420px) and (max-resolution: 2dppx) and (orientation: portrait)';
+const mobileBackdrop='@media '+phoneMedia+' {\n  .home-intro{--phone-photo:url(art/dawn-bg.webp)}';
+assert((await read('site.css')).includes(mobileBackdrop),'Keep the lightweight backdrop limited to the phone hero');
+for(const home of ['index.html','ru/index.html']){
+  const html=await read(home);
+  assert(html.includes('<source type="image/avif" media="'+phoneMedia+'" srcset="/art/detail-1254-74.avif"'),home+' mobile service photo');
+  assert.match(html,/<img [^>]*fetchpriority="high"[^>]*id="hero" src="\/art\/day\.webp"/);
+  assert.match(html,/<img [^>]*id="detail" loading="lazy" src="\/art\/detail\.webp" width="1254"\/>/);
+}
 const bodies = new Map();
 for(const path of routes){
   const html = await read(file(path));
@@ -77,7 +87,7 @@ for(const path of routes){
   assert(html.includes('data-path="'+clean+'"'),path);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,path);
   assert(!/Демонстрация|Sinov nusxasi|mockContext|demo-note|Bu sinov|noindex,nofollow|connect-src 'none'|data-outbound|calculator-card|id="calculator"/i.test(html),path);
-  assert(html.includes('href="/site.css?v=36"') && html.includes('src="/site.js?v=38"'),path);
+  assert(html.includes('href="/site.css?v=37"') && html.includes('src="/site.js?v=39"'),path);
   const indexable=expected.includes(path)||path.startsWith('/laundry/');
   assert(html.includes('name="robots" content="'+(indexable?'index':'noindex')+',follow"'),path);
   if(indexable){

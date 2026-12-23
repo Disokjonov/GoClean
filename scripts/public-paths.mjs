@@ -13,13 +13,11 @@ export function publicPath(path) {
 export function publicText(text) {
   // Local anchors, route metadata, JSON-LD and sitemap. Keep queries/fragments.
   return text
-    .replace("script-src 'self' https://www.googletagmanager.com;", "script-src 'self' https://www.googletagmanager.com https://us-assets.i.posthog.com;")
-    .replace("connect-src 'self' https://goclean-leads.", "connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com https://goclean-leads.")
     .replaceAll('<!-- contact:email:disabled -->','')
     .replace(/((?:\b(?:href|data-path)="|https:\/\/go-clean\.uz))(\/(?:ru\/)?[a-z-]+\.html)(?=["?#<])/g,
     (_,prefix,path)=>prefix+publicPath(path))
-    .replaceAll('/site.js?v=34"', '/site.js?v=38"')
-    .replaceAll('/site.css?v=34"', '/site.css?v=36"');
+    .replaceAll('/site.js?v=34"', '/site.js?v=39"')
+    .replaceAll('/site.css?v=34"', '/site.css?v=37"');
 }
 
 export async function writePublicPages(client) {
