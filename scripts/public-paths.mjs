@@ -1,3 +1,4 @@
+import {mobileImages} from './mobile-images.mjs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
@@ -12,11 +13,11 @@ export function publicPath(path) {
 
 export function publicText(text) {
   // Local anchors, route metadata, JSON-LD and sitemap. Keep queries/fragments.
-  return text
+  return mobileImages(text)
     .replaceAll('<!-- contact:email:disabled -->','')
     .replace(/((?:\b(?:href|data-path)="|https:\/\/go-clean\.uz))(\/(?:ru\/)?[a-z-]+\.html)(?=["?#<])/g,
     (_,prefix,path)=>prefix+publicPath(path))
-    .replaceAll('/site.js?v=34"', '/site.js?v=40"')
+    .replaceAll('/site.js?v=34"', '/site.js?v=41"')
     .replaceAll('/site.css?v=34"', '/site.css?v=37"');
 }
 

@@ -1,3 +1,4 @@
+import {cardSource} from './mobile-images.mjs';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -92,7 +93,7 @@ for(const path of routes){
   assert(html.includes('data-path="'+clean+'"'),path);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,path);
   assert(!/Демонстрация|Sinov nusxasi|mockContext|demo-note|Bu sinov|noindex,nofollow|connect-src 'none'|data-outbound|calculator-card|id="calculator"/i.test(html),path);
-  assert(html.includes('href="/site.css?v=37"') && html.includes('src="/site.js?v=40"'),path);
+  assert(html.includes('href="/site.css?v=37"') && html.includes('src="/site.js?v=41"'),path);
   const indexable=expected.includes(path)||path.startsWith('/laundry/');
   assert(html.includes('name="robots" content="'+(indexable?'index':'noindex')+',follow"'),path);
   if(indexable){
@@ -112,7 +113,12 @@ for(const path of routes){
     else if(href.startsWith('/'))assert(routes.map(publicPath).includes(href.split(/[?#]/)[0]),path+' '+href);
     else assert(/^(tel:|https:\/\/(t\.me\/Cleango_wash$|policies\.google\.com\/))/.test(href),path+' '+href);
   }
-  const assetsHtml=path==='/' || path==='/ru/' ? html.replace(deferredSource,'') : html;
+  const home=path==='/' || path==='/ru/';
+  const cards={'services':13,'office-cleaning':6,business:6,blog:2};
+  const slug=path.split('/').pop().replace('.html','');
+  assert.equal(html.split('srcset="/art/logo-mobile.webp"').length-1,home?0:1,path+' phone logo');
+  assert.equal(html.split(cardSource).length-1,cards[slug]??0,path+' deferred cards');
+  const assetsHtml=home ? html.replace(deferredSource,'') : html.replaceAll(cardSource,'');
   for(const src of match(assetsHtml,/\b(?:src|srcset)="([^"]+)"/g)){
     assert(src.startsWith('/'),path+' '+src);
     assets.add(src.split('?')[0]);
@@ -124,7 +130,6 @@ for(const path of routes){
   }
   const nodes=match(html,/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
     .map(s=>JSON.parse(s)).flatMap(x=>x['@graph']||[x]);
-  const slug=path.split('/').pop().split('.')[0];
   if(services.includes(slug)){
     const crumbs = nodes.filter(n=>n['@type']==='BreadcrumbList');
     assert.equal(crumbs.length,1,path);

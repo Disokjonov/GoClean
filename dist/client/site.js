@@ -28,6 +28,34 @@ function deferHomeDetail(){
 }
 deferHomeDetail();
 
+// The original img is always available to browsers without scripting.
+// Release individual card photos just before they enter the viewport,
+// including after a category filter or a jump to an anchor.
+function loadCardPhotos(){
+  const sources=all('source[data-card]');
+  if(!sources.length)return;
+  function revealAll(){
+    sources.forEach(source=>source.remove());
+  }
+  if(!window.IntersectionObserver || !window.matchMedia || !matchMedia(sources[0].media).matches){
+    revealAll();
+    return;
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      observer.unobserve(entry.target);
+      entry.target.parentElement.querySelector('source[data-card]')?.remove();
+    }
+  },{rootMargin:'420px 0px'});
+  for(const source of sources)observer.observe(source.nextElementSibling);
+  window.addEventListener('beforeprint',()=>{
+    observer.disconnect();
+    revealAll();
+  },{once:true});
+}
+loadCardPhotos();
+
 // Replace legacy addresses without dropping campaign parameters or fragments.
 const canonicalPath=document.body.dataset.path;
 if(/^\/(?:ru|uz)\/[a-z-]+$|^\/offer$/.test(canonicalPath) && location.pathname!==canonicalPath

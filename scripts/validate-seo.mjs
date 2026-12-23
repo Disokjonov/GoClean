@@ -5,7 +5,7 @@ import { serviceContent } from "./service-content.mjs";
 
 const client = new URL("../dist/client/", import.meta.url);
 const read = file => readFile(new URL(file, client), "utf8");
-if ((await read("index.html")).includes('src="/site.js?v=40"')) {
+if ((await read("index.html")).includes('src="/site.js?v=41"')) {
   await import("./validate-v34.mjs");
 } else {
 const organizationId = "https://go-clean.uz/#organization";
