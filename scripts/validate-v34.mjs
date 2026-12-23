@@ -44,7 +44,7 @@ async function checkContactPolicy(folder) {
 await checkContactPolicy(client);
 const js = await read('site.js');
 new vm.Script(js);
-for(const marker of ['G-E2XMQ78J2J','phone_click','generate_lead','goclean-leads.bositkhans01.workers.dev/api/lead','response.ok','pending.has','response.json()','language:','/api/lead','business','order','meta','callback','contact','discount','consultation']){
+for(const marker of ['G-E2XMQ78J2J','phone_click','telegram_click','entry_page','entry_channel','generate_lead','goclean-leads.bositkhans01.workers.dev/api/lead','response.ok','pending.has','response.json()','language:','/api/lead','business','order','meta','callback','contact','discount','consultation']){
   assert(js.includes(marker),marker);
 }
 assert(!/mockCount|mockContext|reviewData|testFail|Sinov nusxasi|Демонстрация|preventDefault\(\).*data-outbound/.test(js));
@@ -76,7 +76,7 @@ for(const path of routes){
   assert(html.includes('data-path="'+clean+'"'),path);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,path);
   assert(!/Демонстрация|Sinov nusxasi|mockContext|demo-note|Bu sinov|noindex,nofollow|connect-src 'none'|data-outbound|calculator-card|id="calculator"/i.test(html),path);
-  assert(html.includes('href="/site.css?v=35"') && html.includes('src="/site.js?v=35"'),path);
+  assert(html.includes('href="/site.css?v=35"') && html.includes('src="/site.js?v=36"'),path);
   const indexable=expected.includes(path)||path.startsWith('/laundry/');
   assert(html.includes('name="robots" content="'+(indexable?'index':'noindex')+',follow"'),path);
   if(indexable){
@@ -125,6 +125,26 @@ for(const path of routes){
       .flatMap(t=>match(t,/<tr[^>]*>([\s\S]*?)<\/tr>/g)).map(row=>row.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());
     assert.equal(rows(html).length,68);
     assert.deepEqual(rows(html),rows(await readFile('laundry/index.html','utf8')),path);
+  }
+}
+// Use the detail page as the source of truth for each published numeric rate.
+const rates = ['furniture','marble','carpet','paving','window','curtain','blanket'];
+for (const prefix of ['', '/ru']) {
+  const catalog = bodies.get(prefix+'/services.html');
+  const cards = catalog.split('class="catalog-card-body"').slice(1);
+  for (const name of rates) {
+    const id = name+'-cleaning';
+    const card = cards.find(part=>part.includes('data-item="'+id+'"'));
+    const detail = bodies.get(prefix+'/'+id+'.html');
+    const values = detail.match(/class="detail-price"><strong>([^<]+)<\/strong><span>([^<]+)<\/span>/);
+    assert(values && /\d/.test(values[1]),prefix+' rate missing '+id);
+    assert(card?.includes('class="catalog-price"><strong>'+values[1]+'</strong><small>'+values[2]+'</small>'),prefix+' catalog mismatch '+id);
+  }
+  const guide=bodies.get(prefix+'/blog.html');
+  for(const id of ['general-cleaning','after-renovation-cleaning','furniture-cleaning','office-cleaning']){
+    const service=bodies.get(prefix+'/'+id+'.html');
+    assert(guide.includes('href="'+publicPath(prefix+'/'+id+'.html')+'"'),id+' missing from guide');
+    assert(service.includes('href="'+publicPath(prefix+'/blog.html')+'#choose-cleaning"'),id+' missing guide link');
   }
 }
 for(const src of assets)assert((await readFile(join(client,src))).length>0,src);

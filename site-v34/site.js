@@ -11,6 +11,49 @@ if(/^\/(?:ru|uz)\/[a-z-]+$|^\/offer$/.test(canonicalPath) && location.pathname!=
 }
 const live = ['go-clean.uz','www.go-clean.uz','goclean-uz.onrender.com'].includes(location.hostname);
 const analytics = live && document.body.dataset.slug !== 'laundry';
+// Keep only a site route and a short source category for this tab. No raw
+// referrer, incoming query string, customer fields or generated identifier.
+function entryContext(){
+  const key='goclean.entry.v1',now=Date.now();
+  const page=canonicalPath;
+  const incoming=new URLSearchParams(location.search);
+  let ref='';
+  try{ref=new URL(document.referrer).hostname}catch{}
+  const internal=ref===location.hostname;
+  const categories={
+    chatgpt:['chatgpt','chatgpt.com','chat.openai.com'],
+    perplexity:['perplexity','perplexity.ai','www.perplexity.ai'],
+    google:['google','google.com','www.google.com','google.uz','www.google.uz'],
+    yandex:['yandex','yandex.uz','yandex.ru','ya.ru'],
+    telegram:['telegram','t.me','web.telegram.org'],
+    instagram:['instagram','ig','instagram.com','www.instagram.com','l.instagram.com'],
+    facebook:['facebook','fb','facebook.com','www.facebook.com','m.facebook.com']
+  };
+  const tag=(incoming.get('utm_source')||'').toLowerCase();
+  const match=Object.keys(categories).find(k=>categories[k].includes(tag||ref));
+  const channel=match||(tag?'campaign':ref&&!internal?'referral':'unknown');
+  let entry={page,channel};
+  try{
+    const prev=JSON.parse(sessionStorage.getItem(key)||'null');
+    // A language switch can carry the same source tag into the new URL.
+    if(internal && prev && now>=prev.time && now-prev.time<1800000 &&
+       (!tag || prev.channel===channel) &&
+       /^\/(?:ru\/|(?:ru|uz)\/[a-z-]{1,50}|offer)?$/.test(prev.page) &&
+       [...Object.keys(categories),'campaign','referral','unknown'].includes(prev.channel)){
+      entry={page:prev.page,channel:prev.channel};
+    }
+    sessionStorage.setItem(key,JSON.stringify({...entry,time:now}));
+  }catch{ /* Storage may be disabled. The page still works. */ }
+  return entry;
+}
+const entry=analytics&&canonicalPath&&!canonicalPath.endsWith('.html')?entryContext():null;
+function measure(event,service,extra={}){
+  if(!entry)return;
+  const context={site_language:document.documentElement.lang,entry_page:entry.page,entry_channel:entry.channel};
+  if(service && /^[a-z-]{1,48}$/.test(service) && /(?:-cleaning|-removal|^disinfection|^regular-office|^general-office|^warehouse|^after-renovation)$/.test(service))
+    context.service_slug=service;
+  try{window.gtag?.('event',event,{...context,...extra})}catch{ /* Never block a contact action. */ }
+}
 if (analytics) {
   const analyticsMeasurementId='G-E2XMQ78J2J';
   window.dataLayer=window.dataLayer||[];
@@ -18,7 +61,9 @@ if (analytics) {
   window.gtag('js',new Date());
   window.gtag('config',analyticsMeasurementId);
   document.addEventListener('click',event=>{
-    if(event.target?.closest?.('a[href^="tel:" i]'))window.gtag('event','phone_click');
+    const link=event.target?.closest?.('a[href]');
+    if(link?.protocol==='tel:')measure('phone_click',document.body.dataset.slug);
+    if(link?.href==='https://t.me/Cleango_wash')measure('telegram_click',document.body.dataset.slug);
   },{capture:true});
   const analyticsScript=document.createElement('script');
   analyticsScript.async=true;
@@ -258,12 +303,22 @@ function page(){
 
  // Keep the existing seven Worker lead types. Explicit fields also keep worksheet
  // values out of the request, even if more controls are added later.
+ function submissionPage(){
+   const current=location.pathname+(tracking.size?'?'+tracking:'');
+   if(!entry)return current;
+   const fields=new URLSearchParams(tracking);
+   if(entry.page!==canonicalPath)fields.set('entry_path',entry.page);
+   if(!tracking.has('utm_source') && entry.channel!=='unknown')fields.set('entry_channel',entry.channel);
+   const withEntry=location.pathname+(fields.size?'?'+fields:'');
+   // The lead receiver accepts at most 240 characters in this field.
+   return withEntry.length<=240?withEntry:current;
+ }
  function payloadFor(f,personName,phoneValue,sq,choice){
    const value=phoneValue.replace(/\D/g,'');
    const body={
      name:personName.trim(),phone:'+998'+(value.length===12?value.slice(3):value),
      language:document.documentElement.lang,website:f.elements.website.value,
-     page:location.pathname+(tracking.size?'?'+tracking:'')
+     page:submissionPage()
    };
    const area=sq?{area:Number(sq)+' m²'}:{};
    if(f.id==='metaLeadForm')return {...body,type:'meta',service:choice.value};
@@ -281,12 +336,12 @@ function page(){
    return {...body,type:slug?'consultation':'callback'};
  }
  const pending=new WeakSet();
- async function deliver(payload){
+ async function deliver(payload,service){
    const response=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},
      body:JSON.stringify(payload),signal:AbortSignal.timeout?.(20000)});
    if(!response.ok || (await response.json()).ok!==true)throw new Error('lead');
    if(analytics && !payload.website.trim()){
-     try{ window.gtag?.('event','generate_lead',{lead_source:payload.type}) }catch{ /* A blocked tag must not prompt a duplicate submission. */ }
+     measure('generate_lead',service,{lead_source:payload.type});
    }
  }
  all('form').forEach(f=>{
@@ -308,7 +363,9 @@ function page(){
    f.setAttribute('aria-busy','true');
    if(isMain)button.firstElementChild.textContent=tr('Yuborilmoqda…','Отправляем…');
    let ok=false;
-   try{await deliver(data);ok=true}
+   const service=f.dataset.businessService||f.dataset.service||incoming.service||
+     (slug==='cleaning-preparation-guide'?'general-cleaning':slug==='post-renovation-cleaning-checklist'?'after-renovation-cleaning':slug);
+   try{await deliver(data,service);ok=true}
    catch{ /* Keep the form editable on network or validation failures. */ }
    finally{
      pending.delete(f);
