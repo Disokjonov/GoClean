@@ -16,7 +16,7 @@ export function publicText(text) {
     .replaceAll('<!-- contact:email:disabled -->','')
     .replace(/((?:\b(?:href|data-path)="|https:\/\/go-clean\.uz))(\/(?:ru\/)?[a-z-]+\.html)(?=["?#<])/g,
     (_,prefix,path)=>prefix+publicPath(path))
-    .replaceAll('/site.js?v=34"', '/site.js?v=39"')
+    .replaceAll('/site.js?v=34"', '/site.js?v=40"')
     .replaceAll('/site.css?v=34"', '/site.css?v=37"');
 }
 

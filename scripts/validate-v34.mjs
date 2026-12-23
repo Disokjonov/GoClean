@@ -52,10 +52,15 @@ for(const marker of ['G-E2XMQ78J2J','phone_click','telegram_click','entry_page',
 assert(!/mockCount|mockContext|reviewData|testFail|Sinov nusxasi|Демонстрация|preventDefault\(\).*data-outbound/.test(js));
 const assets = new Set(match(await read('site.css'),/url\(["']?([^"')]+)["']?\)/g));
 const phoneMedia='(max-width: 420px) and (max-resolution: 2dppx) and (orientation: portrait)';
+const phone3x='(max-width: 480px) and (resolution: 3dppx) and (orientation: portrait) and (pointer: coarse) and (scripting: enabled)';
+const spacer='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const deferredSource='<source data-defer media="'+phone3x+'" srcset="'+spacer+'"/>';
+assert(js.includes('matchMedia(spacer.media)') && js.includes('spacer.remove();'),'Restore the service photo on approach');
 const mobileBackdrop='@media '+phoneMedia+' {\n  .home-intro{--phone-photo:url(art/dawn-bg.webp)}';
 assert((await read('site.css')).includes(mobileBackdrop),'Keep the lightweight backdrop limited to the phone hero');
 for(const home of ['index.html','ru/index.html']){
   const html=await read(home);
+  assert(html.includes('<picture class="home-detail">\n'+deferredSource),home+' 3x photo loading');
   assert(html.includes('<source type="image/avif" media="'+phoneMedia+'" srcset="/art/detail-1254-74.avif"'),home+' mobile service photo');
   assert.match(html,/<img [^>]*fetchpriority="high"[^>]*id="hero" src="\/art\/day\.webp"/);
   assert.match(html,/<img [^>]*id="detail" loading="lazy" src="\/art\/detail\.webp" width="1254"\/>/);
@@ -87,7 +92,7 @@ for(const path of routes){
   assert(html.includes('data-path="'+clean+'"'),path);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,path);
   assert(!/Демонстрация|Sinov nusxasi|mockContext|demo-note|Bu sinov|noindex,nofollow|connect-src 'none'|data-outbound|calculator-card|id="calculator"/i.test(html),path);
-  assert(html.includes('href="/site.css?v=37"') && html.includes('src="/site.js?v=39"'),path);
+  assert(html.includes('href="/site.css?v=37"') && html.includes('src="/site.js?v=40"'),path);
   const indexable=expected.includes(path)||path.startsWith('/laundry/');
   assert(html.includes('name="robots" content="'+(indexable?'index':'noindex')+',follow"'),path);
   if(indexable){
@@ -107,7 +112,8 @@ for(const path of routes){
     else if(href.startsWith('/'))assert(routes.map(publicPath).includes(href.split(/[?#]/)[0]),path+' '+href);
     else assert(/^(tel:|https:\/\/(t\.me\/Cleango_wash$|policies\.google\.com\/))/.test(href),path+' '+href);
   }
-  for(const src of match(html,/\b(?:src|srcset)="([^"]+)"/g)){
+  const assetsHtml=path==='/' || path==='/ru/' ? html.replace(deferredSource,'') : html;
+  for(const src of match(assetsHtml,/\b(?:src|srcset)="([^"]+)"/g)){
     assert(src.startsWith('/'),path+' '+src);
     assets.add(src.split('?')[0]);
   }

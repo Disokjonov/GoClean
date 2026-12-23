@@ -3,6 +3,31 @@
 const $=(s,n=document)=>n.querySelector(s),all=(s,n=document)=>Array.from(n.querySelectorAll(s));
 const lang=()=>document.documentElement.lang==='ru';
 
+// Start fetching the original before it enters view. The source only
+// matches 3x touch phones with scripting enabled, so native loading
+// still works without JavaScript and in older browsers.
+function deferHomeDetail(){
+  const spacer=$('.home-detail > source[data-defer]');
+  if(!spacer)return;
+  const photo=$('#detail');
+  if(!window.matchMedia || !matchMedia(spacer.media).matches || location.hash || window.scrollY || !window.IntersectionObserver || !photo){
+    spacer.remove();
+    return;
+  }
+  const events=['touchmove','scroll','orientationchange','beforeprint'];
+  function reveal(){
+    observer.disconnect();
+    events.forEach(type=>window.removeEventListener(type,reveal));
+    spacer.remove();
+  }
+  const observer=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting))reveal();
+  },{rootMargin:'600px 0px'});
+  observer.observe(photo);
+  events.forEach(type=>window.addEventListener(type,reveal,{passive:true}));
+}
+deferHomeDetail();
+
 // Replace legacy addresses without dropping campaign parameters or fragments.
 const canonicalPath=document.body.dataset.path;
 if(/^\/(?:ru|uz)\/[a-z-]+$|^\/offer$/.test(canonicalPath) && location.pathname!==canonicalPath
