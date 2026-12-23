@@ -1,6 +1,6 @@
-# Goclean.uz — website prototype
+# go-clean.uz — website prototype
 
-Goclean.uz uchun responsive, ishlaydigan landing-page prototipi.
+go-clean.uz uchun responsive, ishlaydigan landing-page prototipi.
 
 ## Ishga tushirish
 

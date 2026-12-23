@@ -62,7 +62,6 @@ const contactStructuredData = language => {
         name: "GoClean",
         url: "https://go-clean.uz/",
         telephone: "+998 97 707 15 15",
-        email: "hello@goclean.uz",
         areaServed: { "@type": "City", name: russian ? "Ташкент" : "Toshkent" },
         address: {
           "@type": "PostalAddress",
@@ -92,7 +91,6 @@ const russianHomeStructuredData = {
       name: "GoClean",
       url: "https://go-clean.uz/",
       telephone: "+998 97 707 15 15",
-      email: "hello@goclean.uz",
       areaServed: { "@type": "City", name: "Toshkent" }
     },
     {
@@ -565,7 +563,7 @@ function renderServicePage(service, metadata = {}) {
       : `<div><span>0${index + 1}</span><b>${escapeHtml(item)}</b></div>`)
     .join("");
   const visualClass = service.includePhotos?.length ? " visual-included-grid" : "";
-  const title = metadata.title || `${service.name} Toshkentda — Goclean.uz`;
+  const title = metadata.title || `${service.name} Toshkentda — GoClean`;
   const artTitle = metadata.artTitle || "Sifat kafolati";
   const artText = metadata.artText || "Natija yoqmasa, bepul qayta tozalaymiz";
   const structuredData = jsonLd(serviceStructuredData(service, metadata));
@@ -725,50 +723,50 @@ const canonicalServicePages = {
     file: "marble-cleaning.html",
     ruFile: "ru/marble-cleaning.html",
     optionalArea: true,
-    title: "Marmar tozalash va jilolash Toshkentda — Goclean.uz",
+    title: "Marmar tozalash va jilolash Toshkentda — GoClean",
     description: "Toshkentda marmar tozalash va jilolash. Tosh yuzasiga mos kimyo va uskunalar bilan kir, dog‘ hamda xiralikni yo‘qotamiz."
   },
   "paving-cleaning": {
     file: "paving-cleaning.html",
     ruFile: "ru/paving-cleaning.html",
     optionalArea: true,
-    title: "Bruschatka yuvish Toshkentda — Goclean.uz",
+    title: "Bruschatka yuvish Toshkentda — GoClean",
     description: "Toshkentda bruschatka yuvish. Hovli va kirish yo‘laklaridagi chang, loy hamda chuqur singgan kirlarni yuqori bosimli uskuna bilan tozalaymiz."
   },
   "curtain-cleaning": {
     file: "curtain-cleaning.html",
     ruFile: "ru/curtain-cleaning.html",
     optionalArea: true,
-    title: "Parda yuvish Toshkentda — Goclean.uz",
+    title: "Parda yuvish Toshkentda — GoClean",
     description: "Toshkentda parda yuvish. Mato turini aniqlab, mos rejimda yuvamiz, quritamiz va kelishuv asosida qayta osamiz."
   },
   "facade-cleaning": {
     file: "facade-cleaning.html",
     ruFile: "ru/facade-cleaning.html",
     optionalArea: true,
-    title: "Fasad yuvish Toshkentda — Goclean.uz",
+    title: "Fasad yuvish Toshkentda — GoClean",
     description: "Toshkentda bino fasadi va vitrinalarni yuvish. Balandlik hamda yuza turiga qarab mos uskuna va mutaxassislarni tanlaymiz."
   },
   "blanket-cleaning": {
     file: "blanket-cleaning.html",
     ruFile: "ru/blanket-cleaning.html",
     optionalArea: true,
-    title: "Pled yuvish Toshkentda — Goclean.uz",
+    title: "Pled yuvish Toshkentda — GoClean",
     description: "Toshkentda pled va qalin tekstil yuvish. Materialiga mos yuvish hamda quritish rejimini tanlab, dog‘larga alohida ishlov beramiz."
   },
   "emergency-cleaning": {
     file: "emergency-cleaning.html",
-    title: "Favqulodda holatdan keyin tozalash Toshkentda — Goclean.uz",
+    title: "Favqulodda holatdan keyin tozalash Toshkentda — GoClean",
     description: "Toshkentda suv bosishi, yong‘in va boshqa hodisalardan keyin tozalash. Holatni baholab, obyekt uchun tozalash rejasini tuzamiz."
   },
   "odor-removal": {
     file: "odor-removal.html",
-    title: "Yoqimsiz hidlarni yo‘qotish Toshkentda — Goclean.uz",
+    title: "Yoqimsiz hidlarni yo‘qotish Toshkentda — GoClean",
     description: "Toshkentda yoqimsiz hidlarni yo‘qotish. Hidni maskalamasdan, manbasini aniqlab, yuzalarni tozalash va neytrallash ishlarini bajaramiz."
   },
   "mold-removal": {
     file: "mold-removal.html",
-    title: "Mog‘orni yo‘qotish Toshkentda — Goclean.uz",
+    title: "Mog‘orni yo‘qotish Toshkentda — GoClean",
     description: "Toshkentda mog‘orni yo‘qotish. Zararlangan maydonni aniqlab, himoya choralariga rioya qilgan holda tozalash va antibakterial ishlov beramiz."
   }
 };
@@ -779,7 +777,7 @@ for (const slug of ["marble-cleaning", "paving-cleaning", "curtain-cleaning", "f
 }
 
 const sourceHeader = `<div class="announcement"><span>Toshkent bo‘ylab har kuni 08:00–21:00</span><a href="tel:+998977071515">+998 97 707 15 15</a></div><header class="site-header"><div class="nav-wrap container"><a class="brand" href="index.html" aria-label="Goclean bosh sahifa"><img class="brand-logo" src="public/assets/goclean-logo.webp" alt="GoClean" width="200" height="86"></a><nav id="mainNav" class="main-nav"><a href="services.html">Xizmatlar</a><a href="office-cleaning.html">Ofis tozalash</a><a href="business.html">Biznes uchun</a><a href="blog.html">Tavsiyalar</a><a href="contact.html">Kontaktlar</a></nav><div class="nav-actions"><button class="lang" id="globalLangToggle" type="button" aria-label="Tilni almashtirish">RU</button><a class="outline-button desktop-cta" href="index.html?offer=first-order">Maxsus chegirmani olish</a><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menyuni ochish"><span></span><span></span><span></span></button></div></div></header>`;
-const sourceFooter = `<footer><div class="container footer-grid"><div><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="public/assets/goclean-logo.webp" alt="GoClean" width="200" height="86"></a><p>Uy va biznes uchun professional tozalash xizmati.</p></div><div><b>Xizmatlar</b><a href="services.html">Barcha xizmatlar</a><a href="general-cleaning.html">General tozalash</a><a href="furniture-cleaning.html">Mebel tozalash</a><a href="window-cleaning.html">Oyna yuvish</a></div><div><b>Kompaniya</b><a href="about.html">Biz haqimizda</a><a href="business.html">Biznes uchun</a><a href="blog.html">Tavsiyalar</a><a href="contact.html">Kontaktlar</a></div><div><b>Bog‘lanish</b><a href="tel:+998977071515">+998 97 707 15 15</a><a href="https://t.me/gocleanuz">Telegram</a><a href="mailto:hello@goclean.uz">hello@goclean.uz</a><span>Toshkent, O‘zbekiston</span></div></div><div class="container footer-bottom"><span>© 2026 Goclean.uz</span><div><a href="privacy.html">Maxfiylik siyosati</a><a href="terms.html">Foydalanish shartlari</a></div></div></footer>`;
+const sourceFooter = `<footer><div class="container footer-grid"><div><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="public/assets/goclean-logo.webp" alt="GoClean" width="200" height="86"></a><p>Uy va biznes uchun professional tozalash xizmati.</p></div><div><b>Xizmatlar</b><a href="services.html">Barcha xizmatlar</a><a href="general-cleaning.html">General tozalash</a><a href="furniture-cleaning.html">Mebel tozalash</a><a href="window-cleaning.html">Oyna yuvish</a></div><div><b>Kompaniya</b><a href="about.html">Biz haqimizda</a><a href="business.html">Biznes uchun</a><a href="blog.html">Tavsiyalar</a><a href="contact.html">Kontaktlar</a></div><div><b>Bog‘lanish</b><a href="tel:+998977071515">+998 97 707 15 15</a><a href="https://t.me/Cleango_wash">Telegram</a><span>Toshkent, O‘zbekiston</span></div></div><div class="container footer-bottom"><span>© 2026 GoClean</span><div><a href="privacy.html">Maxfiylik siyosati</a><a href="terms.html">Foydalanish shartlari</a></div></div></footer>`;
 
 const renderArticleLeadForm = language => {
   const russian = language === "ru";
@@ -994,8 +992,8 @@ for (const [file, metadata] of Object.entries(seoPages)) {
 }
 
 const officeRussianTranslations = {
-  "Toshkentda ofis, ombor va ishlab chiqarish joylarini professional tozalash. Goclean.uz bilan individual hisob oling.": "Уборка офисов, складов и производственных помещений в Ташкенте. Оставьте номер, чтобы согласовать детали с Goclean.uz.",
-  "Ofis tozalash Toshkentda — Goclean.uz": "Уборка офисов в Ташкенте — Goclean.uz",
+  "Toshkentda ofis, ombor va ishlab chiqarish joylarini professional tozalash. GoClean bilan individual hisob oling.": "Уборка офисов, складов и производственных помещений в Ташкенте. Оставьте номер, чтобы согласовать детали с GoClean.",
+  "Ofis tozalash Toshkentda — GoClean": "Уборка офисов в Ташкенте — GoClean",
   "Toshkent bo‘ylab har kuni 08:00–21:00": "По Ташкенту ежедневно 08:00–21:00",
   "Xizmatlar": "Услуги", "Ofis tozalash": "Уборка офисов", "Biznes uchun": "Для бизнеса", "Tavsiyalar": "Рекомендации", "Kontaktlar": "Контакты",
   "Maxsus chegirmani olish": "Получить специальную скидку", "Bosh sahifa": "Главная", "Ofis • Ombor • Ishlab chiqarish": "Офис • Склад • Производство",
@@ -1073,7 +1071,7 @@ await mkdir(resolve(output, "client", "ru"), { recursive: true });
 await writeFile(resolve(output, "client", "ru", "office-cleaning.html"), russianOffice);
 
 const contactRussianTranslations = {
-  "Kontaktlar — Goclean.uz": "Контакты — Goclean.uz",
+  "Kontaktlar — GoClean": "Контакты — GoClean",
   "GoClean bilan buyurtma, xizmat tarkibi yoki korporativ hamkorlik bo‘yicha bog‘laning. Toshkentdagi aloqa ma’lumotlari.": "Свяжитесь с GoClean по вопросам заказа, состава услуги или корпоративного сотрудничества. Контактные данные в Ташкенте.",
   "Toshkent bo‘ylab har kuni 08:00–21:00": "По Ташкенту ежедневно 08:00–21:00",
   "Goclean bosh sahifa": "Главная Goclean", "Xizmatlar": "Услуги", "Ofis tozalash": "Уборка офисов", "Biznes uchun": "Для бизнеса", "Tavsiyalar": "Рекомендации", "Kontaktlar": "Контакты",
@@ -1142,16 +1140,16 @@ const homeRussianDirectTranslations = {
 let russianHome = translateHomepageSource(await readFile(resolve(output, "client", "index.html"), "utf8"));
 for (const [uz, ru] of Object.entries(homeRussianDirectTranslations).sort(([a], [b]) => b.length - a.length)) russianHome = russianHome.split(uz).join(ru);
 const russianSeoIntro = `<section class="section service-seo-content"><div class="container"><div class="service-content-card"><h2>Услуги клининга в Ташкенте</h2><p class="service-content-intro">GoClean оказывает услуги уборки для квартир, домов, офисов и коммерческих объектов в Ташкенте. Оставьте имя и телефон — оператор уточнит задачу, состав работ, адрес, удобное время и стоимость.</p><nav class="service-related" aria-label="Популярные услуги"><b>Популярные услуги:</b><a href="ru/general-cleaning.html">Генеральная уборка</a><a href="ru/furniture-cleaning.html">Химчистка мебели</a><a href="ru/carpet-cleaning.html">Чистка ковров</a><a href="ru/window-cleaning.html">Мойка окон</a><a href="ru/curtain-cleaning.html">Стирка штор</a><a href="ru/blanket-cleaning.html">Стирка пледов</a><a href="ru/paving-cleaning.html">Чистка брусчатки</a><a href="ru/marble-cleaning.html">Чистка мрамора</a><a href="ru/after-renovation-cleaning.html">Уборка после ремонта</a><a href="ru/office-cleaning.html">Уборка офисов</a></nav></div></div></section>`;
-const russianFactsStrip = `<section class="trust-strip"><div class="container trust-items"><div><strong>GoClean</strong><span>бренд</span></div><div><strong>Ташкент</strong><span>зона обслуживания</span></div><div><strong>+998 97 707 15 15</strong><span>телефон</span></div><div><strong>hello@goclean.uz</strong><span>электронная почта</span></div></div></section>`;
+const russianFactsStrip = `<section class="trust-strip"><div class="container trust-items"><div><strong>GoClean</strong><span>бренд</span></div><div><strong>Ташкент</strong><span>зона обслуживания</span></div><div><strong>+998 97 707 15 15</strong><span>телефон</span></div></div></section>`;
 const russianConsultation = `<section class="section business consultation" id="business"><div class="container business-panel"><div class="business-copy"><h2>Уточните состав работ и стоимость с оператором</h2><p>Оставьте имя и телефон. Оператор свяжется с вами и согласует услугу, адрес, удобное время и стоимость.</p><div class="business-benefits"><div><span>✓</span><b>Имя и телефон</b></div><div><span>✓</span><b>Детали по телефону</b></div></div></div><form class="business-form compact-form" id="businessForm" novalidate><h3>Оставить заявку на клининг</h3><p>Для заявки достаточно имени и номера телефона.</p><label><span data-i18n="name">Ваше имя</span><input name="name" required placeholder="Например, Азиз" /></label><label><span data-i18n="phone">Номер телефона</span><span class="phone-input"><b>+998</b><input name="phone" required type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="90 123 45 67" /></span></label><p class="form-inline-error" role="alert" hidden></p><button class="primary-button full coral" type="submit" data-i18n="consultationButton">Получить консультацию</button></form></div></section>`;
-const russianFactsSection = `<section class="section trust" id="trust"><div class="container trust-grid"><div class="trust-copy"><span class="kicker">Кратко о GoClean</span><h2>Клининг для дома и бизнеса в Ташкенте</h2><p>GoClean работает в Ташкенте. Уточнить подходящую услугу можно по телефону, электронной почте или через короткую заявку на сайте.</p><a href="ru/contact.html" class="text-link">Контакты →</a></div><div class="trust-cards"><article><span>⌖</span><div><b>Зона обслуживания</b><small>Ташкент</small></div></article><article><span>☎</span><div><b>Телефон</b><small>+998 97 707 15 15</small></div></article><article><span>@</span><div><b>Электронная почта</b><small>hello@goclean.uz</small></div></article></div></div></section>`;
+const russianFactsSection = `<section class="section trust" id="trust"><div class="container trust-grid"><div class="trust-copy"><span class="kicker">Кратко о GoClean</span><h2>Клининг для дома и бизнеса в Ташкенте</h2><p>GoClean работает в Ташкенте. Уточнить подходящую услугу можно по телефону, электронной почте или через короткую заявку на сайте.</p><a href="ru/contact.html" class="text-link">Контакты →</a></div><div class="trust-cards"><article><span>⌖</span><div><b>Зона обслуживания</b><small>Ташкент</small></div></article><article><span>☎</span><div><b>Телефон</b><small>+998 97 707 15 15</small></div></article></div></div></section>`;
 const russianFaq = `<section class="section faq" id="faq"><div class="container faq-grid"><div><span class="kicker">FAQ</span><h2>Частые вопросы о клининге</h2><p>Оператор поможет уточнить детали услуги по телефону.</p></div><div class="accordion"><details open><summary>Как узнать состав работ и стоимость?<span>+</span></summary><p>Оставьте имя и телефон. Оператор уточнит объект, задачу и согласует состав услуги и стоимость.</p></details><details><summary>Когда согласовываются адрес и время?<span>+</span></summary><p>Адрес и удобное время согласуются во время звонка оператора.</p></details><details><summary>Нужно ли знать площадь объекта?<span>+</span></summary><p>Нет. Заявку можно оставить без площади и уточнить её позже с оператором.</p></details><details><summary>Нужно ли платить на сайте?<span>+</span></summary><p>Нет. Способ и условия оплаты согласуются с оператором.</p></details></div></div></section>`;
 russianHome = russianHome
   .replace('<html lang="uz">', '<html lang="ru">')
   .replace('<meta name="viewport" content="width=device-width, initial-scale=1.0" />', '<meta name="viewport" content="width=device-width, initial-scale=1.0" /><base href="../" />')
   .replace(/<meta name="description" content="[^"]+" \/>/, '<meta name="description" content="Клининг в Ташкенте для квартир, домов, офисов и коммерческих объектов. Оставьте имя и телефон — оператор уточнит детали и стоимость." />')
   .replace('<link rel="canonical" href="https://go-clean.uz/" />', '<link rel="canonical" href="https://go-clean.uz/ru/" />')
-  .replace('<title>Goclean.uz — toza uy, xotirjam kun</title>', '<title>Клининг в Ташкенте для дома и бизнеса — GoClean</title>')
+  .replace('<title>GoClean — toza uy, xotirjam kun</title>', '<title>Клининг в Ташкенте для дома и бизнеса — GoClean</title>')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${jsonLd(russianHomeStructuredData)}</script>`)
   .replace('<body data-page-language="uz">', '<body data-page-language="ru" data-language-switch="../">')
   .replace('<a class="lang" id="langToggle" href="ru/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>', '<a class="lang" id="langToggle" href="/" hreflang="uz" lang="uz" aria-label="O‘zbekcha versiya">UZ</a>')

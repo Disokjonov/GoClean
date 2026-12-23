@@ -12,7 +12,8 @@ export function publicPath(path) {
 
 export function publicText(text) {
   // Local anchors, route metadata, JSON-LD and sitemap. Keep queries/fragments.
-  return text.replace(/((?:\b(?:href|data-path)="|https:\/\/go-clean\.uz))(\/(?:ru\/)?[a-z-]+\.html)(?=["?#<])/g,
+  return text.replaceAll('<!-- contact:email:disabled -->','')
+    .replace(/((?:\b(?:href|data-path)="|https:\/\/go-clean\.uz))(\/(?:ru\/)?[a-z-]+\.html)(?=["?#<])/g,
     (_,prefix,path)=>prefix+publicPath(path))
     .replaceAll('/site.js?v=34"', '/site.js?v=35"')
     .replaceAll('/site.css?v=34"', '/site.css?v=35"');

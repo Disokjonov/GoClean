@@ -2,7 +2,7 @@ export const serviceContent = {
   "general-cleaning": {
     uz: {
       intro: "GoClean Toshkentdagi kvartira, hovli va ofislar uchun general tozalash xizmatini taklif qiladi. Ochiq yuzalar, pol va plintuslar, oshxona va sanuzel, eshiklar, yoritgichlar hamda kelishilgan qiyin yetiladigan joylar batafsil tozalanadi.",
-      price: "Boshlang‘ich narx 500 000 so‘mdan, bir xodim chaqiruvi uchun. Yakuniy narx obyekt turi, taxminiy maydon, zonalar va xizmat tarkibi operator bilan aniqlashtirilgach aytiladi.",
+      price: "Operator qaysi xonalar va yuzalarni tozalash kerakligini aniqlaydi. Taxminiy maydonni bilsangiz, ayting. Yakuniy narxni ish boshlanishidan oldin kelishasiz.",
       sections: [
         ["Kvartira uchun qaysi vazifani muhokama qilish kerak?", "Faqat kundalik tartibni tiklash kerakmi yoki oshxona, sanuzel, ochiq yuzalar, pol va plintuslarni batafsil tozalash kerakmi — operatorga maqsadingizni ayting. Xizmat tarkibi operator bilan alohida kelishiladi."],
         ["Muhim xonalar va yuzalarni ayting", "Kvartira ekanini, ma’lum bo‘lsa taxminiy maydon va xonalar sonini, qaysi xonalar hamda yuzalar muhimligini tushuntiring. Kirish cheklovi, nozik yuza yoki alohida vazifa bo‘lsa ham oldindan ayting. Maydonni bilmasangiz ham ism va telefon bilan ariza qoldirishingiz mumkin."],
@@ -10,14 +10,14 @@ export const serviceContent = {
       ],
       faqs: [
         ["General tozalashga nimalar kiradi?", "Ochiq yuzalar, pol va plintuslar, oshxona va sanuzel, eshiklar va yoritgichlar asosiy xizmat tarkibiga kiradi. Qo‘shimcha vazifalar operator bilan alohida kelishiladi."],
-        ["General tozalash narxi qancha?", "Boshlang‘ich narx 500 000 so‘mdan, bir xodim chaqiruvi uchun. Yakuniy narx obyekt va xizmat tarkibi aniqlashtirilgach aytiladi."],
+        ["General tozalash narxi qancha?", "Narxni operator bilan kelishasiz. Hisob obyekt turi, tozalanadigan xonalar va ish hajmiga bog‘liq."],
         ["Kvartiradan tashqari hovli yoki ofis ham tozalanadimi?", "Ha, xizmat kvartira, hovli va ofislar uchun ko‘rsatiladi."],
         ["Buyurtma berish uchun nima kerak?", "Saytdagi qisqa formada ism va telefon raqamini qoldirish kifoya. Operator manzil, vaqt, xizmat tarkibi va narxni telefonda aniqlashtiradi."]
       ]
     },
     ru: {
       intro: "GoClean предлагает генеральную уборку квартир, домов с двором и офисов в Ташкенте. Услуга включает детальную очистку открытых поверхностей, полов и плинтусов, кухни и санузла, дверей, светильников и согласованных труднодоступных мест.",
-      price: "Стартовая стоимость — от 500 000 сум за вызов одного сотрудника. Окончательная стоимость определяется после уточнения типа объекта, примерной площади, зон и состава услуги.",
+      price: "Оператор уточнит, какие комнаты и поверхности нужно убрать. Если знаете примерную площадь, назовите её. Итоговую стоимость вы согласуете до начала работ.",
       sections: [
         ["Уборка квартиры: какую задачу обсудить с оператором?", "Сообщите, нужно ли восстановить повседневный порядок или подробно очистить кухню, санузел, открытые поверхности, полы и плинтусы. Состав услуги согласуется с оператором отдельно."],
         ["Назовите важные комнаты и поверхности", "Скажите, что речь идёт о квартире, а если знаете — укажите примерную площадь и количество комнат. Объясните, какие комнаты и поверхности особенно важны, и сообщите об ограниченном доступе, деликатных поверхностях или отдельных задачах. Даже без точной площади можно оставить имя и телефон."],
@@ -25,7 +25,7 @@ export const serviceContent = {
       ],
       faqs: [
         ["Что входит в генеральную уборку?", "В основной состав входят открытые поверхности, полы и плинтусы, кухня и санузел, двери и светильники. Дополнительные задачи согласуются с оператором."],
-        ["Сколько стоит генеральная уборка?", "Стартовая стоимость — от 500 000 сум за вызов одного сотрудника. Окончательная стоимость определяется после уточнения объекта и состава работ."],
+        ["Сколько стоит генеральная уборка?", "Стоимость согласуете с оператором. Она зависит от типа объекта, помещений и объёма работ."],
         ["Можно заказать уборку не только квартиры, но и офиса или дома?", "Да. Услуга доступна для квартир, домов с двором и офисов."],
         ["Что нужно для заявки?", "Достаточно оставить имя и номер телефона. Адрес, время, состав услуги и стоимость уточняются с оператором."]
       ]

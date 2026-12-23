@@ -29,6 +29,19 @@ async function checkSource(dir=''){
   }
 }
 await checkSource();
+// This policy covers both the current templates and legacy JS/assets still published by Render.
+async function checkContactPolicy(folder) {
+  for (const entry of await readdir(folder,{withFileTypes:true})) {
+    const path=join(folder,entry.name);
+    if(entry.isDirectory()){await checkContactPolicy(path);continue}
+    if(!/\.(?:html?|js|json|txt|xml|svg|css)$/i.test(path))continue;
+    const text=await readFile(path,'utf8');
+    assert.doesNotMatch(text,/mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\bemail\b|goclean[.]uz|@gocleanuz\b/i,path+' has a retired contact or domain');
+    for(const url of match(text,/(https?:\/\/t\.me\/[^"'\s<>]+)/gi))
+      assert.equal(url,'https://t.me/Cleango_wash',path+' Telegram destination');
+  }
+}
+await checkContactPolicy(client);
 const js = await read('site.js');
 new vm.Script(js);
 for(const marker of ['G-E2XMQ78J2J','phone_click','generate_lead','goclean-leads.bositkhans01.workers.dev/api/lead','response.ok','pending.has','response.json()','language:','/api/lead','business','order','meta','callback','contact','discount','consultation']){
@@ -40,6 +53,19 @@ const bodies = new Map();
 for(const path of routes){
   const html = await read(file(path));
   const clean=publicPath(path);
+  const telegramCount=path.startsWith('/laundry/')?2:/\/(?:contact|about|office-cleaning)\.html$/.test(path)?1:0;
+  assert.equal((html.match(/href="https:\/\/t\.me\/Cleango_wash"/g)||[]).length,telegramCount,path+' Telegram links');
+  if(/\/(?:general-cleaning|facade-cleaning|services)\.html$/.test(path)){
+    assert.doesNotMatch(html,/\b(?:500|18)[\s.,]*000\b|bir xodim chaqiruvi|за вызов одного сотрудника/i,path+' unpublished rate');
+    for(const service of ['general-cleaning','facade-cleaning']){
+      if(path.endsWith('/services.html')){
+        const card=html.split('class="catalog-card-body"').find(s=>s.includes('data-item="'+service+'"'));
+        assert(card && /class="catalog-price">[^]*?(?:operator|оператор)/i.test(card),path+' '+service+' operator quote');
+      }else if(path.endsWith('/'+service+'.html')){
+        assert(/class="detail-price">(?:(?!<\/div>)[\s\S])*(?:operator|оператор)/i.test(html),path+' operator quote');
+      }
+    }
+  }
   if(clean.startsWith('/uz/'))assert.equal(await read(clean+'.html'),html,clean+' alias');
   assert(!/(?:href|data-path)="(?:https:\/\/go-clean\.uz)?\/(?:ru\/|uz\/)?[a-z-]+\.html[?#"]/.test(html.replace(/<body [^>]+>/,'')),path+' legacy navigation');
   assert(!/https:\/\/go-clean\.uz\/[^"<> ]*\.html/.test(html),path+' legacy SEO');
@@ -68,7 +94,7 @@ for(const path of routes){
   for(const href of match(html,/<a [^>]*?href="([^"]+)"/g)){
     if(href.startsWith('#'))assert(html.includes('id="'+href.slice(1)+'"'),path+' '+href);
     else if(href.startsWith('/'))assert(routes.map(publicPath).includes(href.split(/[?#]/)[0]),path+' '+href);
-    else assert(/^(tel:|mailto:|https:\/\/(t\.me\/|policies\.google\.com\/))/.test(href),path+' '+href);
+    else assert(/^(tel:|https:\/\/(t\.me\/Cleango_wash$|policies\.google\.com\/))/.test(href),path+' '+href);
   }
   for(const src of match(html,/\b(?:src|srcset)="([^"]+)"/g)){
     assert(src.startsWith('/'),path+' '+src);

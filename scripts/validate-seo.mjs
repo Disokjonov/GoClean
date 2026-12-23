@@ -255,14 +255,14 @@ const canonicalServicePages = {
 };
 
 const expectedTitles = {
-  "marble-cleaning": "Marmar tozalash va jilolash Toshkentda — Goclean.uz",
-  "paving-cleaning": "Bruschatka yuvish Toshkentda — Goclean.uz",
-  "curtain-cleaning": "Parda yuvish Toshkentda — Goclean.uz",
-  "facade-cleaning": "Fasad yuvish Toshkentda — Goclean.uz",
-  "blanket-cleaning": "Pled yuvish Toshkentda — Goclean.uz",
-  "emergency-cleaning": "Favqulodda holatdan keyin tozalash Toshkentda — Goclean.uz",
-  "odor-removal": "Yoqimsiz hidlarni yo‘qotish Toshkentda — Goclean.uz",
-  "mold-removal": "Mog‘orni yo‘qotish Toshkentda — Goclean.uz"
+  "marble-cleaning": "Marmar tozalash va jilolash Toshkentda — GoClean",
+  "paving-cleaning": "Bruschatka yuvish Toshkentda — GoClean",
+  "curtain-cleaning": "Parda yuvish Toshkentda — GoClean",
+  "facade-cleaning": "Fasad yuvish Toshkentda — GoClean",
+  "blanket-cleaning": "Pled yuvish Toshkentda — GoClean",
+  "emergency-cleaning": "Favqulodda holatdan keyin tozalash Toshkentda — GoClean",
+  "odor-removal": "Yoqimsiz hidlarni yo‘qotish Toshkentda — GoClean",
+  "mold-removal": "Mog‘orni yo‘qotish Toshkentda — GoClean"
 };
 
 const russianCatalogServicePages = [
@@ -299,14 +299,14 @@ for (const page of ["index.html", "about.html"]) {
   assert.equal(organization.name, "GoClean", `${page} Organization name is incorrect`);
   assert.equal(organization.url, "https://go-clean.uz/", `${page} Organization URL is incorrect`);
   assert.equal(organization.telephone, "+998 97 707 15 15", `${page} Organization phone is incorrect`);
-  assert.equal(organization.email, "hello@goclean.uz", `${page} Organization email is incorrect`);
+  assert.equal(organization.email, undefined);
   assert.equal(organization.areaServed?.["@type"], "City", `${page} Organization area type is incorrect`);
   assert.equal(organization.areaServed?.name, "Toshkent", `${page} Organization area is incorrect`);
   assertNoUnverifiedStructuredFacts(organization, page);
 }
 
 const about = await read("about.html");
-for (const visibleFact of ["GoClean haqida qisqa faktlar", "GoClean", "Toshkent shahri", "+998 97 707 15 15", "hello@goclean.uz", "Oxirgi yangilanish: 10 noyabr 2026"]) {
+for (const visibleFact of ["GoClean haqida qisqa faktlar", "GoClean", "Toshkent shahri", "+998 97 707 15 15", "Oxirgi yangilanish: 10 noyabr 2026"]) {
   assert.ok(about.includes(visibleFact), `about.html is missing visible fact: ${visibleFact}`);
 }
 for (const service of context.window.GOCLEAN_SERVICES) {
@@ -320,14 +320,14 @@ for (const service of context.window.GOCLEAN_SERVICES) {
 }
 
 const general = await read("general-cleaning.html");
-assert.match(general, /<title>General tozalash Toshkentda — Goclean\.uz<\/title>/);
+assert.match(general, /<title>General tozalash Toshkentda — GoClean<\/title>/);
 assert.match(general, /<meta\s+name="description"\s+content="Toshkentda kvartira, hovli va ofis uchun general tozalash\./);
 assert.match(general, /<link\s+rel="canonical"\s+href="https:\/\/go-clean\.uz\/general-cleaning\.html">/);
 assert.match(general, /<h1>General tozalash<\/h1>/);
 assert.match(general, /Barcha ochiq yuzalar, oshxona, sanuzel, eshiklar, plintuslar/);
 assert.match(general, /data-service-lead="General tozalash"/);
 assert.doesNotMatch(general, /<main[^>]*>\s*<\/main>/);
-assert.match(general, /const titles=\{"uz":"General tozalash Toshkentda — Goclean\.uz","ru":"Генеральная уборка в Ташкенте \| GoClean"\}/);
+assert.match(general, /const titles=\{"uz":"General tozalash Toshkentda — GoClean","ru":"Генеральная уборка в Ташкенте \| GoClean"\}/);
 assert.match(general, /data-content-lang="uz"[\s\S]*aria-label="Tegishli xizmatlar"[\s\S]*>Savol va bog‘lanish<\/a>/);
 assert.match(general, /data-content-lang="ru" hidden[\s\S]*aria-label="Связанные услуги"[\s\S]*<b>Связанные услуги<\/b>[\s\S]*>Вопросы и связь<\/a>/);
 assert.equal((general.match(/<details>/g) || []).length, 8, "general-cleaning must keep exactly four FAQs per language");
@@ -501,7 +501,7 @@ assert.equal((homeRu.match(/href="ru\/marble-cleaning\.html"/g) || []).length, 2
 assert.doesNotMatch(homeRu, /href="(?:furniture|after-renovation|marble)-cleaning\.html"/, "Russian homepage must not fall back to Uzbek service routes for localized services");
 assert.equal((homeRu.match(/href="business\.html"/g) || []).length, 1, "Russian homepage Business footer route must stay unchanged");
 assert.ok(homeRu.includes("GoClean оказывает услуги уборки для квартир, домов, офисов и коммерческих объектов в Ташкенте."), "Russian homepage must contain useful source content");
-for (const fact of ["GoClean", "Ташкент", "+998 97 707 15 15", "hello@goclean.uz"]) assert.ok(homeRu.includes(fact), `Russian homepage is missing verified fact: ${fact}`);
+for (const fact of ["GoClean", "Ташкент", "+998 97 707 15 15"]) assert.ok(homeRu.includes(fact), `Russian homepage is missing verified fact: ${fact}`);
 for (const unverified of ["4.9", "12 000+", "180+", "98%", "24 часа", "Гарантия качества", "бесплатно устраним"]) assert.ok(!homeRu.includes(unverified), `Russian homepage contains unverified claim: ${unverified}`);
 for (const form of ["orderForm", "businessForm", "discountForm"]) assert.ok(homeRu.includes(`id="${form}"`), `Russian homepage must preserve ${form}`);
 const homeRuNodes = graphNodes(jsonLdBlocks(homeRu));
@@ -510,7 +510,7 @@ const homeRuWebPage = homeRuNodes.filter(node => node["@type"] === "WebPage");
 assert.equal(homeRuOrganization.length, 1, "Russian homepage must contain one Organization entity");
 assert.equal(homeRuOrganization[0]["@id"], organizationId, "Russian homepage Organization ID is incorrect");
 assert.equal(homeRuOrganization[0].telephone, "+998 97 707 15 15", "Russian homepage phone is incorrect");
-assert.equal(homeRuOrganization[0].email, "hello@goclean.uz", "Russian homepage email is incorrect");
+assert.equal(homeRuOrganization[0].email, undefined);
 assert.equal(homeRuWebPage.length, 1, "Russian homepage must contain one WebPage entity");
 assert.equal(homeRuWebPage[0].url, "https://go-clean.uz/ru/", "Russian homepage WebPage URL is incorrect");
 assert.equal(homeRuWebPage[0].inLanguage, "ru", "Russian homepage language schema is incorrect");
@@ -539,8 +539,8 @@ for (const [page, html, lang, canonical, alternate] of [
   assertNoUnverifiedStructuredFacts(service[0], page);
   assert.deepEqual(breadcrumb[0].itemListElement.map(item => item.item), [lang === "ru" ? "https://go-clean.uz/ru/" : "https://go-clean.uz/", "https://go-clean.uz/business.html", canonical], `${page} breadcrumb URLs are incorrect`);
 }
-assert.match(officeUz, /<title>Ofis tozalash Toshkentda — Goclean\.uz<\/title>/);
-assert.match(officeRu, /<title>Уборка офисов в Ташкенте — Goclean\.uz<\/title>/);
+assert.match(officeUz, /<title>Ofis tozalash Toshkentda — GoClean<\/title>/);
+assert.match(officeRu, /<title>Уборка офисов в Ташкенте — GoClean<\/title>/);
 assert.match(officeRu, /<h1>Пусть ваш офис каждый день будет готов к работе<\/h1>/);
 assert.match(officeRu, /<base href="\.\.\/">/);
 for (const [language, html, heading, compare] of [
@@ -898,7 +898,7 @@ for (const [html, canonical, language, alternate] of [
   assert.ok(html.includes(`hreflang="${language}" href="${canonical}"`));
   assert.ok(html.includes(`href="${alternate}"`));
   assert.match(html, /href="tel:\+998977071515"/);
-  assert.match(html, /href="mailto:hello@goclean\.uz"/);
+  assert.doesNotMatch(html, /mailto:/i);
   assert.match(html, /<input required name="name"/);
   assert.match(html, /<input required name="phone"/);
   assert.match(html, /<textarea name="message"/);
@@ -907,7 +907,7 @@ for (const [html, canonical, language, alternate] of [
   const organization = nodes.find(node => node["@id"] === organizationId);
   const contactPage = nodes.find(node => node["@type"] === "ContactPage");
   assert.equal(organization?.telephone, "+998 97 707 15 15");
-  assert.equal(organization?.email, "hello@goclean.uz");
+  assert.equal(organization?.email, undefined);
   assert.equal(organization?.address?.addressCountry, "UZ");
   assert.equal(contactPage?.url, canonical);
   assert.equal(contactPage?.inLanguage, language);
