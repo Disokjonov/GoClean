@@ -22,7 +22,7 @@ async function checkSource(dir=''){
   for(const entry of await readdir(join('site-v34',dir),{withFileTypes:true})){
     const path = join(dir,entry.name);
     if(entry.isDirectory()) { await checkSource(path); continue; }
-    assert(entry.isFile() && (htmlFiles.has('/'+path) || /^(?:art\/[\w-]+\.(?:webp|woff2)|site\.css|site\.js|fonts\.txt|sitemap\.xml)$/.test(path)),path);
+    assert(entry.isFile() && (htmlFiles.has('/'+path) || /^(?:art\/[\w-]+\.(?:webp|woff2)|site\.css|site\.js|office-print\.js|fonts\.txt|sitemap\.xml)$/.test(path)),path);
     const bytes=await readFile(join('site-v34',path));
     const built=/\.(html|xml)$/.test(path)?Buffer.from(publicText(bytes.toString('utf8'))):bytes;
     assert(built.equals(await readFile(join(client,path))),path+' differs from source');
@@ -44,6 +44,7 @@ async function checkContactPolicy(folder) {
 await checkContactPolicy(client);
 const js = await read('site.js');
 new vm.Script(js);
+new vm.Script(await read('office-print.js'));
 for(const marker of ['G-E2XMQ78J2J','phone_click','telegram_click','entry_page','entry_channel','generate_lead','goclean-leads.bositkhans01.workers.dev/api/lead','response.ok','pending.has','response.json()','language:','/api/lead','business','order','meta','callback','contact','discount','consultation']){
   assert(js.includes(marker),marker);
 }
@@ -141,6 +142,14 @@ for (const prefix of ['', '/ru']) {
     assert(card?.includes('class="catalog-price"><strong>'+values[1]+'</strong><small>'+values[2]+'</small>'),prefix+' catalog mismatch '+id);
   }
   const guide=bodies.get(prefix+'/blog.html');
+  const office=bodies.get(prefix+'/office-cleaning.html');
+  assert(office.includes('src="/office-print.js?v=1"') && office.includes('id="office-checklist"'));
+  assert.equal((office.match(/data-checklist-field\b/g)||[]).length,16);
+  assert(guide.includes('href="'+publicPath(prefix+'/office-cleaning.html')+'#office-checklist"'));
+  assert(guide.includes('id="cleaning-supplies"'));
+  for(const service of ['general-cleaning','after-renovation-cleaning']){
+    assert(bodies.get(prefix+'/'+service+'.html').includes('href="'+publicPath(prefix+'/blog.html')+'#cleaning-supplies"'));
+  }
   for(const id of ['general-cleaning','after-renovation-cleaning','furniture-cleaning','office-cleaning']){
     const service=bodies.get(prefix+'/'+id+'.html');
     assert(guide.includes('href="'+publicPath(prefix+'/'+id+'.html')+'"'),id+' missing from guide');
