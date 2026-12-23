@@ -1264,3 +1264,18 @@ body[data-slug=contact] .inside .form-page{background:linear-gradient(#ebe6e1,#f
  }
 }
 @media print{.quick-call,header.is-parked{display:none!important}}
+
+/* Optional analytics sits in the document flow, never over the hero or forms. */
+#gc-analytics-prompt{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(100% - 32px,1080px);margin:24px auto;padding:20px 24px;border:1px solid #d9d7d3;border-radius:20px;background:#fff;color:#242321;font:400 16px/1.5 Golos,Arial,sans-serif;scroll-margin:90px 0}
+#gc-analytics-prompt p{margin:0;max-width:68ch;font:inherit;color:inherit;overflow-wrap:anywhere}
+#gc-analytics-prompt div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0}
+#gc-analytics-prompt button,.insights-edit{cursor:pointer;min-height:46px;font:500 15px/1.3 Golos,Arial,sans-serif;scroll-margin-block:96px}
+#gc-analytics-prompt button{padding:10px 16px;border-radius:30px;border:1px solid #353433;background:white;color:#191817}
+#gc-analytics-prompt button:hover{background:#f4f3f1}
+.insights-edit{display:block;margin:10px auto 0;padding:10px 14px;border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px}
+#gc-analytics-prompt button:focus-visible,.insights-edit:focus-visible{outline:3px solid #2165b4;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@media(max-width:800px){
+  #gc-analytics-prompt{display:grid;gap:16px;padding:18px;margin-block:18px}
+  #gc-analytics-prompt button{padding-inline:6px;overflow-wrap:anywhere}
+}
+@media print{#gc-analytics-prompt,.insights-edit{display:none!important}}

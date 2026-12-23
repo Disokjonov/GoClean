@@ -88,7 +88,7 @@ if (!telegramMessages[8]?.text.includes("Ofis") || !telegramMessages[8]?.text.in
 }
 
 // Shared Worker and platform checks apply to both frontends.
-const v34 = (await readFile("dist/client/index.html","utf8")).includes('src="/site.js?v=37"');
+const v34 = (await readFile("dist/client/index.html","utf8")).includes('src="/site.js?v=38"');
 if (!v34) {
 const source = await readFile("dist/client/shared.js", "utf8");
 if (!source.includes("/api/lead")) throw new Error("Lead endpoint is not wired into the client");
