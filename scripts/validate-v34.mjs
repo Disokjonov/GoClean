@@ -63,15 +63,18 @@ for(const marker of ['G-E2XMQ78J2J','phone_click','telegram_click','entry_page',
 assert(!/mockCount|mockContext|reviewData|testFail|Sinov nusxasi|Демонстрация|preventDefault\(\).*data-outbound/.test(js));
 const assets = new Set(match(await read('site.css'),/url\(["']?([^"')]+)["']?\)/g));
 const phoneMedia='(max-width: 420px) and (max-resolution: 2dppx) and (orientation: portrait)';
-const phone3x='(max-width: 480px) and (resolution: 3dppx) and (orientation: portrait) and (pointer: coarse) and (scripting: enabled)';
+const phoneDetail=['max-resolution: 2dppx','resolution: 3dppx']
+  .map(density=>'(max-width: 480px) and ('+density+') and (orientation: portrait) and (pointer: coarse) and (scripting: enabled)')
+  .join(', ');
 const spacer='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-const deferredSource='<source data-defer media="'+phone3x+'" srcset="'+spacer+'"/>';
+const deferredSource='<source data-defer media="'+phoneDetail+'" srcset="'+spacer+'"/>';
 assert(js.includes('matchMedia(spacer.media)') && js.includes('spacer.remove();'),'Restore the service photo on approach');
 const mobileBackdrop='@media '+phoneMedia+' {\n  .home-intro{--phone-photo:url(art/dawn-bg.webp)}';
 assert((await read('site.css')).includes(mobileBackdrop),'Keep the lightweight backdrop limited to the phone hero');
 for(const home of ['index.html','ru/index.html']){
   const html=await read(home);
-  assert(html.includes('<picture class="home-detail">\n'+deferredSource),home+' 3x photo loading');
+  assert(html.includes('<picture class="home-detail">\n'+deferredSource),home+' 2x and 3x phone photo loading');
+  assert(html.includes('<source media="screen and (max-width:740px) and (pointer:coarse)" srcset="/art/logo-mobile.webp"/><img alt="GoClean" height="172" src="/art/logo.webp" width="400"/>'),home+' responsive logo with original fallback');
   assert(html.includes('<source type="image/avif" media="'+phoneMedia+'" srcset="/art/detail-1254-74.avif"'),home+' mobile service photo');
   assert.match(html,/<img [^>]*fetchpriority="high"[^>]*id="hero" src="\/art\/day\.webp"/);
   assert.match(html,/<img [^>]*id="detail" loading="lazy" src="\/art\/detail\.webp" width="1254"\/>/);
@@ -126,7 +129,7 @@ for(const path of routes){
   const home=path==='/' || path==='/ru/';
   const cards={'services':13,'office-cleaning':6,business:6,blog:2};
   const slug=path.split('/').pop().replace('.html','');
-  assert.equal(html.split('srcset="/art/logo-mobile.webp"').length-1,home?0:1,path+' phone logo');
+  assert.equal(html.split('srcset="/art/logo-mobile.webp"').length-1,1,path+' phone logo');
   assert.equal(html.split(cardSource).length-1,cards[slug]??0,path+' deferred cards');
   const assetsHtml=home ? html.replace(deferredSource,'') : html.replaceAll(cardSource,'');
   for(const src of match(assetsHtml,/\b(?:src|srcset)="([^"]+)"/g)){

@@ -8,7 +8,8 @@ const picture = (source, image) => '<picture style="display:contents">'+source+i
 
 export function mobileImages(html) {
   const slug = html.match(/<body[^>]* data-slug="([^"]*)"/)?.[1];
-  if (!slug) return html; // Home has its own picture rules. Skip sitemap and other non-page files.
+  // Home uses an empty slug. Only skip documents without a page marker.
+  if (slug === undefined) return html;
   let page = html.replace(/<img [^>]*src="\/art\/logo\.webp"[^>]*>/, image => picture(logo, image));
   if (!['services', 'office-cleaning', 'business', 'blog'].includes(slug)) return page;
 
