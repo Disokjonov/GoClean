@@ -47,11 +47,90 @@ function entryContext(){
   return entry;
 }
 const entry=analytics&&canonicalPath&&!canonicalPath.endsWith('.html')?entryContext():null;
+// Analytics is optional. Keep all PostHog requests behind explicit consent.
+let posthogReady=false;
+if (analytics && entry && /^(www\.)?go-clean\.uz$/.test(location.hostname)) {
+  try {
+    const consentKey='gc.insights.v1', ru=lang();
+    const label=ru?'Настройки аналитики':'Tahlil sozlamalari';
+    const readChoice=()=>{try{return localStorage.getItem(consentKey)}catch{return null}};
+    const optOut=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
+    const phStart=()=>{
+      if(optOut||posthogReady)return;
+      if(document.getElementById('gc-analytics')){if(window.posthog?.has_opted_out_capturing?.()){window.posthog.opt_in_capturing();posthogReady=true;window.posthog.startSessionRecording()}return;}
+      const script=document.createElement('script');
+      script.id='gc-analytics';script.async=true;
+      script.src='https://us-assets.i.posthog.com/static/array.js';
+      script.onload=()=>{
+        try {
+          if(readChoice()!=='yes')return;
+          const ph=window.posthog;
+          const clean=raw=>{try{const url=new URL(raw);return url.origin+(url.hostname===location.hostname?url.pathname:'')}catch{return ''}};
+          ph.init('phc_nXofdN4uShwrsUMYX4NM5AiS54YDnNEj6dkUPWRqQGor',{
+            api_host:'https://us.i.posthog.com',ui_host:'https://us.posthog.com',
+            defaults:'2026-08-30',person_profiles:'never',ip:false,
+            capture_pageview:false,autocapture:false,enable_heatmaps:true,
+            enable_recording_console_log:false,disable_surveys:true,
+            capture_performance:false,mask_all_text:true,mask_all_element_attributes:true,
+            session_recording:{maskAllInputs:true,maskTextSelector:'*',blockSelector:'form, [contenteditable], [data-checklist-field], .ph-no-capture',recordCrossOriginIframes:false,recordBody:false,recordHeaders:false,maskNetworkRequestFn:()=>null,maskCapturedNetworkRequestFn:()=>null},
+            before_send:event=>{
+              if(!event||readChoice()!=='yes')return null;
+              const p=event.properties||{};
+              for(const k of Object.keys(p)){
+                if(/(current_url|initial_url|referrer|\$prev_pageview_url|\$session_entry_url|\$raw_url)$/.test(k))p[k]=clean(p[k]);
+                if(/^(\$?initial_)?(utm_term|fbclid|gclid|dclid|gbraid|wbraid|msclkid|li_fat_id|ttclid)$/.test(k))delete p[k];
+              }
+              return event;
+            }
+          });
+          posthogReady=true;
+          ph.capture('$pageview',{entry_channel:entry.channel,entry_page:entry.page,site_language:document.documentElement.lang});
+          const seen=new WeakSet();
+          document.addEventListener('focusin',e=>{
+            const f=e.target.closest?.('form');
+            if(!f||seen.has(f)||!posthogReady)return;
+            seen.add(f);ph.capture('form_start',{entry_channel:entry.channel,entry_page:entry.page});
+          });
+        }catch{/* Keep all booking controls independent of analytics. */}
+      };
+      document.head.append(script);
+    };
+    function ask(){
+      if(document.getElementById('gc-analytics-prompt'))return;
+      const q=document.createElement('aside');
+      q.id='gc-analytics-prompt';q.className='ph-no-capture';
+      q.setAttribute('aria-label',label);
+      q.style.cssText='box-sizing:border-box;position:fixed;z-index:80;max-width:360px;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:white;color:#143649;box-shadow:0 6px 40px #18354929;padding:15px 18px;border:1px solid #d7e5ed;border-radius:18px;font:14px/1.45 Golos,Arial,sans-serif';
+      q.textContent=ru?'Разрешить PostHog анализировать клики и записывать действия на сайте? Поля форм скрыты. Выбор можно изменить внизу страницы.':'Saytdagi bosishlar va harakatlarni PostHog orqali tahlil qilish va yozib olishga rozimisiz? Forma maydonlari yashiriladi. Tanlovni sahifa pastida o‘zgartira olasiz.';
+      const actions=document.createElement('div');actions.style.cssText='display:flex;gap:10px;margin-top:12px';q.append(actions);
+      for (const [choice,title] of [['yes',ru?'Разрешить':'Roziman'],['no',ru?'Отклонить':'Rad etish']]){
+        const b=document.createElement('button');b.type='button';b.textContent=title;
+        b.style.cssText='flex:1;cursor:pointer;min-height:40px;border-radius:10px;font:600 14px Golos,Arial;border:1px solid #11765d;background:white;color:#10634f';
+        b.onclick=()=>{
+          try{localStorage.setItem(consentKey,choice)}catch{}
+          q.remove();
+          if(choice==='yes')phStart();
+          else if(posthogReady){posthogReady=false;window.posthog.stopSessionRecording();window.posthog.opt_out_capturing();}
+        };
+        actions.append(b);
+      }
+      document.body.append(q);
+    }
+    if(!optOut){
+      const edit=document.createElement('button');edit.type='button';edit.textContent=label;
+      edit.style.cssText='font:14px Golos,Arial;background:transparent;color:inherit;text-decoration:underline;border:0;cursor:pointer;padding:10px';
+      edit.onclick=ask;document.querySelector('footer')?.append(edit);
+      if(readChoice()==='yes')phStart();
+      else if(!readChoice())ask();
+    }
+  }catch{}
+}
 function measure(event,service,extra={}){
   if(!entry)return;
   const context={site_language:document.documentElement.lang,entry_page:entry.page,entry_channel:entry.channel};
   if(service && /^[a-z-]{1,48}$/.test(service) && /(?:-cleaning|-removal|^disinfection|^regular-office|^general-office|^warehouse|^after-renovation)$/.test(service))
     context.service_slug=service;
+  try{if(posthogReady)window.posthog.capture(event,{...context,...extra})}catch{}
   try{window.gtag?.('event',event,{...context,...extra})}catch{ /* Never block a contact action. */ }
 }
 if (analytics) {
