@@ -46,6 +46,16 @@ async function checkContactPolicy(folder) {
 await checkContactPolicy(client);
 const js = await read('site.js');
 new vm.Script(js);
+// Keep marketing features off and prevent duplicate or unsanitized analytics.
+const consentIndex=js.indexOf("gtag('consent','default'");
+assert(consentIndex>=0 && consentIndex<js.indexOf("gtag('config'"),'Apply advertising defaults before GA4 config');
+for(const rule of ["ad_storage:'denied'","ad_user_data:'denied'","ad_personalization:'denied'",
+  'allow_google_signals:false','allow_ad_personalization_signals:false','page_location:safePage',
+  'page_referrer:referrer','navigator.globalPrivacyControl','navigator.doNotTrack']){
+  assert(js.includes(rule),'Analytics safeguard missing: '+rule);
+}
+assert.doesNotMatch(js,/analytics_storage['"]?\s*:\s*['"]granted|gtag\s*\(\s*['"]event['"]\s*,\s*['"]page_view/);
+assert.equal((js.match(/measure\(['"]generate_lead['"]/g)||[]).length,1,'One successful-lead trigger');
 new vm.Script(await read('office-print.js'));
 for(const marker of ['G-E2XMQ78J2J','phone_click','telegram_click','entry_page','entry_channel','generate_lead','goclean-leads.bositkhans01.workers.dev/api/lead','response.ok','pending.has','response.json()','language:','/api/lead','business','order','meta','callback','contact','discount','consultation']){
   assert(js.includes(marker),marker);
@@ -93,7 +103,7 @@ for(const path of routes){
   assert(html.includes('data-path="'+clean+'"'),path);
   assert.equal((html.match(/<h1\b/g)||[]).length,1,path);
   assert(!/Демонстрация|Sinov nusxasi|mockContext|demo-note|Bu sinov|noindex,nofollow|connect-src 'none'|data-outbound|calculator-card|id="calculator"/i.test(html),path);
-  assert(html.includes('href="/site.css?v=37"') && html.includes('src="/site.js?v=41"'),path);
+  assert(html.includes('href="/site.css?v=37"') && html.includes('src="/site.js?v=42"'),path);
   const indexable=expected.includes(path)||path.startsWith('/laundry/');
   assert(html.includes('name="robots" content="'+(indexable?'index':'noindex')+',follow"'),path);
   if(indexable){

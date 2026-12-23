@@ -63,7 +63,20 @@ if(/^\/(?:ru|uz)\/[a-z-]+$|^\/offer$/.test(canonicalPath) && location.pathname!=
   history.replaceState(history.state,'',canonicalPath+location.search+location.hash);
 }
 const live = ['go-clean.uz','www.go-clean.uz','goclean-uz.onrender.com'].includes(location.hostname);
-const analytics = live && document.body.dataset.slug !== 'laundry';
+const analyticsMeasurementId='G-E2XMQ78J2J';
+const disabledKey='ga-disable-'+analyticsMeasurementId;
+function optedOut(){
+  if(window[disabledKey] || navigator.globalPrivacyControl===true || navigator.doNotTrack==='1')return true;
+  const queue=window.dataLayer;
+  if(Array.isArray(queue)){
+    for(let i=queue.length-1;i>=0;i--){
+      const cmd=queue[i];
+      if(cmd?.[0]==='consent' && cmd[2]?.analytics_storage)return cmd[2].analytics_storage==='denied';
+    }
+  }
+  return false;
+}
+const analytics = live && document.body.dataset.slug !== 'laundry' && !optedOut();
 // Keep only a site route and a short source category for this tab. No raw
 // referrer, incoming query string, customer fields or generated identifier.
 function entryContext(){
@@ -101,18 +114,46 @@ function entryContext(){
 }
 const entry=analytics&&canonicalPath&&!canonicalPath.endsWith('.html')?entryContext():null;
 function measure(event,service,extra={}){
-  if(!entry)return;
+  if(!entry || optedOut())return;
   const context={site_language:document.documentElement.lang,entry_page:entry.page,entry_channel:entry.channel};
   if(service && /^[a-z-]{1,48}$/.test(service) && /(?:-cleaning|-removal|^disinfection|^regular-office|^general-office|^warehouse|^after-renovation)$/.test(service))
     context.service_slug=service;
   try{window.gtag?.('event',event,{...context,...extra})}catch{ /* Never block a contact action. */ }
 }
-if (analytics) {
-  const analyticsMeasurementId='G-E2XMQ78J2J';
+function startAnalytics(){
   window.dataLayer=window.dataLayer||[];
-  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+  window.gtag=window.gtag||function(command,action,options){
+    if(command==='consent' && action==='update' && options?.analytics_storage==='denied'){
+      window[disabledKey]=true;
+      try{sessionStorage.removeItem('goclean.entry.v1')}catch{}
+      // Clear only this site's GA cookies, including host-only variants.
+      const domain=location.hostname==='www.go-clean.uz'?'go-clean.uz':location.hostname;
+      try{
+        for(const name of ['_ga','_ga_'+analyticsMeasurementId.slice(2)]){
+          for(const scope of ['','; Domain='+domain]){
+            document.cookie=name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+scope;
+          }
+        }
+      }catch{ /* Cookie access may already be blocked. */ }
+    }
+    window.dataLayer.push(arguments);
+  };
+  // Disable advertising features. Never set or override a visitor's analytics grant.
+  window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  window.gtag('set','ads_data_redaction',true);
+  const safePage=location.origin+canonicalPath;
+  let referrer='';
+  try{
+    const ref=new URL(document.referrer);
+    if(ref.protocol==='https:' || ref.protocol==='http:')referrer=ref.origin+'/';
+  }catch{}
+  // Without an explicit action, enhanced measurement uses the full URL.
+  for(const f of document.querySelectorAll('form:not([action])'))f.action=safePage;
   window.gtag('js',new Date());
-  window.gtag('config',analyticsMeasurementId);
+  window.gtag('config',analyticsMeasurementId,{
+    allow_google_signals:false,allow_ad_personalization_signals:false,
+    page_location:safePage,page_referrer:referrer
+  });
   document.addEventListener('click',event=>{
     const link=event.target?.closest?.('a[href]');
     if(link?.protocol==='tel:')measure('phone_click',document.body.dataset.slug);
@@ -121,8 +162,11 @@ if (analytics) {
   const analyticsScript=document.createElement('script');
   analyticsScript.async=true;
   analyticsScript.src=`https://www.googletagmanager.com/gtag/js?id=${analyticsMeasurementId}`;
-  const loadAnalytics=()=>document.head.appendChild(analyticsScript);
+  const loadAnalytics=()=>{if(!optedOut())document.head.appendChild(analyticsScript)};
   if(document.readyState==='complete')loadAnalytics();else window.addEventListener('load',loadAnalytics,{once:true});
+}
+if(entry){
+  try{startAnalytics()}catch{ /* Analytics must never prevent orders or calls. */ }
 }
 const endpoint = live ? 'https://goclean-leads.bositkhans01.workers.dev/api/lead' : '/api/lead';
 const names = {
